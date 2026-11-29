@@ -42,3 +42,4 @@ run_id,kind,purpose,triggered_by,started_at,finished_at,status,git_commit,git_di
 51,competitor_scrape,assessed,scheduled,2026-11-28T11:54:15Z,2026-11-28T12:06:14Z,success,2c4fc96d91d2e640dfcd2e6088671d89b2aae18a,0,0.1.0,runnervm3lb7s,126,126,2249,24,,4,4
 52,competitor_scrape,assessed,scheduled,2026-11-28T22:10:00Z,2026-11-28T22:21:57Z,success,cafabd5992dc60bdf2eebcf739fe60b393d08904,0,0.1.0,runnervm3lb7s,126,126,2249,24,,4,4
 53,competitor_scrape,assessed,scheduled,2026-11-29T12:02:58Z,2026-11-29T12:14:54Z,success,24d946151d761640635aea0c5b26af83caf45223,0,0.1.0,runnervm3lb7s,126,126,2249,24,,4,4
+54,competitor_scrape,assessed,scheduled,2026-11-29T22:11:08Z,2026-11-29T22:23:05Z,success,4a1f28cad6b41018c787a944bd664ce0453d0351,0,0.1.0,runnervm3lb7s,126,126,2249,24,,4,4
