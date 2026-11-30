@@ -1,2 +1,2 @@
 pipeline_run_id,pipeline_version,purpose,window_start,window_end,rules_version,git_commit,git_dirty,built_at,observations_in,observations_from_price,observations_used,products_in,products_no_category,products_per_stem,products_starting_price_only,products_outliers_flagged,products_included
-1,1.0.0,assessed,2026-11-09,2026-12-06,1.2.2,4a1f28cad6b41018c787a944bd664ce0453d0351,1,2026-11-29T22:23:09Z,68124,34838,33286,2571,119,298,1396,47,758
+1,1.0.0,assessed,2026-11-09,2026-12-06,1.2.2,c5f637e6872c5c3526b37e7b0c1b20a897039c94,1,2026-11-30T14:03:40Z,70373,36032,34341,2571,119,298,1396,50,758
