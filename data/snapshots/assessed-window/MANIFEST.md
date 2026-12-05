@@ -1,7 +1,7 @@
 # Data snapshot - assessed data (window)
 
-- Taken at: 2026-12-04T22:45:34Z
-- Collected by commit: `24b0562ffc9184055f7f2087f1f2e86ee358e6fa` (working tree modified)
+- Taken at: 2026-12-05T12:17:51Z
+- Collected by commit: `fa96384256ea86db608a6151bf7462738fb340f7` (working tree modified)
 - Purpose filter: `assessed` - no run of any other purpose is included
 - Secret reference offers included: no
 
@@ -12,16 +12,16 @@ size and content hash, and every price observation points at the fetch it came f
 | File | Rows | SHA-256 |
 |---|---|---|
 | `shops.csv` | 10 | `e97d3e4bdd178c5dc1dbb4aecfb6a5fc587b3f7dcf773e8ed7d43c571a179fc3` |
-| `scrape_runs.csv` | 50 | `6eec6e880f1e44477688fa7414d4f23a293cf5e9f721cd5b6eed7a085e9c7618` |
-| `fetch_log.csv` | 5,200 | `e94fce25a41a6812789a6d8da8a7a1a967ee48b76f1787ffc50c07b982ee38d0` |
+| `scrape_runs.csv` | 51 | `6c75e259c30929fd7e66640f903f45130b92cb929c25906963a7c7e55f7e7ff0` |
+| `fetch_log.csv` | 5,330 | `00d88a324da18cacae9736253780e7ed53f8cabd1e5c57a598b56b2386830ab3` |
 | `analysis_categories.csv` | 8 | `0d35dec014e7134a9d70bc7b444106806c7592433642adf84d4c6db83e556215` |
 | `category_rule_sets.csv` | 1 | `524cafa8a120a2ed6a488390f2c7698d8d6f21f4a94824a3efeed14a3cfa7bdb` |
-| `listings.csv` | 2,571 | `508c92df97dfa76061ba0b45c9ae5dc7b080a31e1c4bf2af419aec444c2f7377` |
-| `price_observations.csv` | 81,836 | `4edbc14b2858b8ed5a92abb74d05985a4e8084741b7bfaaffd5c346c57b2a33d` |
-| `listing_categories.csv` | 2,571 | `10ee4c7de63a4e011718139398cafee3d99d0e06ab58f8594dbc2043ff540bac` |
-| `listing_features.csv` | 2,571 | `0abae9c6dd2b9cbc52df6555f69abe95c3370c3d1a0ff36cd4ea5fc77d47d579` |
-| `rejected_records.csv` | 1,102 | `a1a72543d1cf985cd1d06b352a077f964d6b9b4df9f016a77c1424578b7a8b0d` |
-| `data_quality_checks.csv` | 15 | `5fa3f9b74195d30fc323f69469d01102383700fc906f1c3d251cb72b041d8f98` |
-| `pipeline_runs.csv` | 1 | `b066ba865201430a8c07a2159b1f37bbfd84b68f6c0ab0bfaf2999b11740999d` |
-| `analysis_products.csv` | 2,571 | `e8e1b6e4e3f3ed2551604efe46c44443ab37d49f3ad68c579d70e5e06d734f4c` |
+| `listings.csv` | 2,571 | `235710886ddce7c295992d9ef1bddfbdf0fb399b4afefc15918a98b1dfb57442` |
+| `price_observations.csv` | 84,085 | `c63a276b654698b7d5fb59ca06db9963815857cedd1f509d743f66ba4619899f` |
+| `listing_categories.csv` | 2,571 | `3096e8790ef4f9ed4c8b777df90b707d69a18ff8e401ffac2b215873612010d6` |
+| `listing_features.csv` | 2,571 | `230b048bd81eebac89d1d8bd095dc0354ca64a2b35e8fa604214fcd37ecf5b42` |
+| `rejected_records.csv` | 1,126 | `4323ecd43315aa891f4c8eccb74f6d09a55a12187df845b373080056d7c32a5e` |
+| `data_quality_checks.csv` | 15 | `dd784a2b8196b0b8393cc5e3f4e21f5ce13568ba0b8d008c359e3972f3364335` |
+| `pipeline_runs.csv` | 1 | `de4395dc8cdb5aa6fb637d4bc13d56f5a2f7d1566fcf90f56ed6af1a36d831be` |
+| `analysis_products.csv` | 2,571 | `2ae497dc38d76f42579dadb2b08ba5ac512327b69cf59ace58fcf794267caaff` |
 | `dataset_splits.csv` | 7,580 | `e47453a37fd759cde90d969a4f0c17390931d65b15cd10169d7b7fb9e907fcfe` |

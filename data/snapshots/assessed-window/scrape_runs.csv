@@ -49,3 +49,4 @@ run_id,kind,purpose,triggered_by,started_at,finished_at,status,git_commit,git_di
 58,competitor_scrape,assessed,scheduled,2026-12-03T17:21:09Z,2026-12-03T17:33:10Z,success,962cf683c97b38cfe39c10bf3ac714cf8eac851d,0,0.1.0,runnervm5g69j,126,126,2249,24,,4,4
 59,competitor_scrape,assessed,scheduled,2026-12-04T13:47:09Z,2026-12-04T13:59:08Z,success,7ec1f7c9fabb31fbdfe89345dc861706509aa060,0,0.1.0,runnervm5g69j,126,126,2249,24,,4,4
 60,competitor_scrape,assessed,scheduled,2026-12-04T22:33:32Z,2026-12-04T22:45:30Z,success,24b0562ffc9184055f7f2087f1f2e86ee358e6fa,0,0.1.0,runnervm5g69j,126,126,2249,24,,4,4
+61,competitor_scrape,assessed,scheduled,2026-12-05T12:05:49Z,2026-12-05T12:17:46Z,success,fa96384256ea86db608a6151bf7462738fb340f7,0,0.1.0,runnervm5g69j,126,126,2249,24,,4,4
