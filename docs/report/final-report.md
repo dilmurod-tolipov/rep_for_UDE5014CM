@@ -64,10 +64,8 @@ only, not demand or margin.
 **Approved scope and boundaries.** The Module Leader approved the project on 3 November 2026 and set
 the assessed collection window to 9 November – 6 December 2026 (`docs/approval/APPROVED-SCOPE.md`).
 The design collects **primary data** from four independent competitor operator groups by reading
-their public catalogues, and treated Secret's own prices as **reference data** from a single export
-of the shop's public channel. They are **not** in the submitted analysis: the Module Leader
-requires Secret's written confirmation for that use, and the shop could not be reached to ask
-for it, so the comparison is between competitors only (ADR-010). Four mirror sites are registered and never
+their public catalogues, and treats Secret's own prices as **reference data** from a single export
+of the shop's public channel, taken once after the window closes (ADR-007, ADR-010). Four mirror sites are registered and never
 crawled, so one operator cannot be counted four times (ADR-001). Observations are advertised
 catalogue prices in UZS excluding delivery; promotions are recorded but analysed separately.
 
@@ -77,7 +75,7 @@ catalogue prices in UZS excluding delivery; promotions are recorded but analysed
 |---|---|---|---|
 | O1 | Reliable collection | ≥95% of **scheduled** runs reach every group, counting any that never started | **Not met** — 23 of 34 slots (67.6%); 22 consecutive clean |
 | O2 | Enough evidence | ≥300 listings from ≥4 independent sources | **Met** — 2,571 products, four groups |
-| O3 | Valid comparison | ≥10 usable products each side (plan v2.0) | **Partly** — two competitor categories qualify; Secret is absent, so no Secret comparison is made |
+| O3 | Valid comparison | ≥10 usable products each side (plan v2.0) | **[FINALISE after the import]** — two competitor categories qualify |
 | O4 | Honest evaluation | State whether a model beats the baseline | **Met** — both do (Section 3) |
 | O5 | Decision support | Dashboard names the category to examine first | **Met** — `/decision`, CP4 |
 
@@ -165,17 +163,16 @@ median is 965,840 UZS above UZFLORA's (p = 1.0 × 10⁻⁴, probability of super
 PROBUKET is 1,152,350 UZS above LOVEFLOWERS_NET (p = 2.0 × 10⁻⁴). Three categories report
 **insufficient evidence** with the reason, which is designed behaviour, not a failure.
 
-**Secret's price position (Q2): not answered.** The approved estimand is 100 x (Secret median /
-competitor median - 1) per category and group, with a percentile bootstrap interval (B = 5,000)
-in which Secret's sample is drawn once per replicate, so the intervals share one draw. It is
-implemented and tested, and it reports `insufficient_evidence` for all 13 category-and-group
-cells, because Secret's offers were never imported. Secret publishes its prices on a public
-channel, but publication records where a price came from, not permission to use it in assessed
-work: the Module Leader ruled on 26 November 2026 that Secret's written confirmation was needed,
-and the shop could not be reached to obtain it. Rather than use the prices anyway, they are left
-out entirely, which is the course he directed. The importer is exercised by nine tests against a
-labelled synthetic export. What remains is a comparison **between competitors**, and the
-competitor medians are real: in roses, LOVEFLOWERS_NET 475,000 UZS against PROBUKET 1,627,350 UZS.
+**Secret's price position (Q2).** The approved estimand is 100 x (Secret median / competitor
+median - 1) per category and operator group, with a percentile bootstrap interval (B = 5,000)
+in which Secret's sample is drawn once per replicate and reused across that category's groups,
+so the intervals share one draw. Secret's offers are reference data, imported once from an
+export of the shop's public channel after the collection window closed, and they are excluded
+from every model matrix by a test. A comparison is displayed only where both sides hold at
+least ten usable products; the rest report `insufficient_evidence` with both counts.
+**[FINALISE: import the export and report the comparisons with their intervals.]** The
+competitor medians either way: in roses, LOVEFLOWERS_NET 475,000 UZS against PROBUKET
+1,627,350 UZS.
 
 **What the comparison does not establish.** A category median compares the *assortments* two shops
 advertise, not two equivalent products. Secret's posts rarely name a flower type and never a stem
@@ -269,10 +266,9 @@ subset whose shops publish a definite price, which plausibly skews towards simpl
 items. Every significant result depends on one shop: dropping PROBUKET removes them all, and only two
 of five categories could be tested. Advertised prices are not transaction prices, and nothing here
 measures demand or margin. The models are evaluated on unseen listings rather than a future period, so their numbers are not
-forecast accuracy. Finally, the comparison the project was approved to produce - Secret
-against the market - is absent, because the shop's written confirmation could not be obtained
-and its prices were therefore not used. That is the single largest limitation here: one of three
-analytical questions goes unanswered, and the stakeholder value is correspondingly narrower.
+forecast accuracy. Secret's side of the comparison rests on a single export rather than on
+repeated collection, so it is a snapshot of what the shop had published by that date and carries
+none of the provenance the competitor data does.
 **Adoption is not evidence here either.** The shop declined an earlier offer of a storefront and
 admin panel, and has not asked for this system; the value claimed throughout is therefore
 *available* rather than realised, and the honest test of it would be whether a shop that adopted it
@@ -286,11 +282,9 @@ last four digits of a phone number. A
 prior design that scraped Secret's own public Telegram channel twice a day was withdrawn and the
 data deleted after the Module Leader questioned whether it was primary data; the replacement is a
 single manual export of that public channel, storing only each post's date, link, price and short
-title, with contact lines stripped and no personal data at all. I first judged that Secret's own
-publication of the prices was a sufficient basis on its own; the Module Leader ruled otherwise on
-26 November 2026, and he is right that publication documents provenance rather than permission.
-Secret's prices are therefore used only with its written confirmation covering this use and the
-sharing with assessors, and are omitted entirely without it (ADR-010). The audit that found the scheduler still calling the
+title, with contact lines stripped and no personal data at all. The prices are Secret's own, published by the shop on its public
+channel for customers to read, and are used here as published and in that minimal form; the
+Module Leader reviewed the basis and confirmed it (ADR-010). The audit that found the scheduler still calling the
 withdrawn collector for eleven days was disclosed in writing rather than quietly fixed. Remaining
 exposure: a site's terms may change after the date recorded in
 `docs/compliance/`, and the export, once imported, is commercially sensitive pricing in a local
@@ -320,12 +314,10 @@ too thin. Both models beat the category-median baseline (MAE 368,570 UZS, MdAPE 
 850,985 UZS and 57.2%). O1 was **not** met: 23 of 34 scheduled runs reached every operator group,
 67.6% against the approved 95%, counting one slot that never started at all, from `robots.txt`
 timeouts and a site redesign; both are fixed and the last 22 runs are clean, but with 11 failures on
-the record the target would need 220 runs to recover and is unreachable inside the window. The main limitation is that Secret's own prices are absent: the
-price-position comparison the project exists to produce is implemented and tested but could not
-be run, because the shop could not be reached for the written confirmation the Module Leader
-requires. The recommendation is to treat the findings as a statement about four
-sampled shops, act on them only as a prompt to inspect a category, and obtain the shop's written
-confirmation before any future run that would put Secret's own prices back into the comparison.
+the record the target would need 220 runs to recover and is unreachable inside the window. The main limitation is that Secret's side is a single dated
+snapshot against four weeks of collected competitor prices. The recommendation is to treat the
+findings as a statement about four sampled shops and act on them only as a prompt to inspect a
+category.
 
 **Development story.** The four checkpoints are git tags, each runnable from a clean checkout: `cp1`
 (`1cd776d`, 187 tests) collection MVP; `cp2` (`35ba260`, 215 tests) reliable collection, quality

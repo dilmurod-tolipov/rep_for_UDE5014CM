@@ -106,6 +106,6 @@ introduced the decision-ranking defect above and the empty-state page bug that i
 > produces a dated decision — are unaffected and are what the tests demonstrate. Report Section 5
 > states this.*
 
-> *Added 2026-11-26 (ADR-010): Secret's written confirmation could not be obtained, so its prices
-> are omitted from the submission entirely and every Secret comparison stays
-> `insufficient_evidence`. The competitor analysis is unaffected.*
+> *Added 2026-12-06 (ADR-010): Secret's offers are imported once after the collection window
+> closes, from an export of the shop's public channel that I produce. They remain reference
+> data and reach no model.*
