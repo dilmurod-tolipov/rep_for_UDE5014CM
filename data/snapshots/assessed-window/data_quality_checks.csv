@@ -1,16 +1,16 @@
 check_run_id,run_at,purpose,check_name,scope,measured,threshold,unit,status,detail
-1,2026-12-05T22:32:40Z,assessed,products_collected,all,2571.0,300.0,count,pass,"distinct competitor products, mirrors excluded by design"
-2,2026-12-05T22:32:40Z,assessed,runs_completed,all,50.0,50.0,count,pass,
-3,2026-12-05T22:32:40Z,assessed,run_success_rate,all,78.0,95.0,percent,warn,39 of 50 runs that started
-4,2026-12-05T22:32:40Z,assessed,scheduled_slot_completion,all,71.7,95.0,percent,fail,38 of 53 elapsed scheduled slots reached every operator group; 5 slot(s) never started at all (56 slots in the approved window)
-5,2026-12-05T22:32:40Z,assessed,consecutive_complete_runs,all,37.0,,count,pass,"reported, not judged: the most recent 37 run(s) reached every operator group"
-6,2026-12-05T22:32:40Z,assessed,quarantine_rate,all,1.3,5.0,percent,pass,1150 of 87484 parsed records; most common rule: missing_price (1078)
-7,2026-12-05T22:32:40Z,assessed,unclassified_rate,all,4.6,25.0,percent,pass,119 of 2571 products excluded by the rules
-8,2026-12-05T22:32:40Z,assessed,price_outlier_rate,all,1.2,2.0,percent,pass,"31 products above 10x their category median; counted, not removed - the robustness checks handle them"
-9,2026-12-05T22:32:40Z,assessed,freshness_days,all,0.0,1.0,days,pass,newest observation: 2026-12-05T22:32:33Z
-10,2026-12-05T22:32:40Z,assessed,group_freshness_days,KAMILAS,0.01,1.0,days,pass,newest observation from this group: 2026-12-05T22:23:12Z
-11,2026-12-05T22:32:40Z,assessed,group_freshness_days,LOVEFLOWERS_NET,0.0,1.0,days,pass,newest observation from this group: 2026-12-05T22:31:36Z
-12,2026-12-05T22:32:40Z,assessed,group_freshness_days,PROBUKET,0.0,1.0,days,pass,newest observation from this group: 2026-12-05T22:31:42Z
-13,2026-12-05T22:32:40Z,assessed,group_freshness_days,UZFLORA,0.0,1.0,days,pass,newest observation from this group: 2026-12-05T22:32:33Z
-14,2026-12-05T22:32:40Z,assessed,duplicate_observations,all,0.0,0.0,count,pass,"UNIQUE (listing_id, run_id) should make this impossible"
-15,2026-12-05T22:32:40Z,assessed,orphan_observations,all,0.0,0.0,count,pass,"every observation must trace to a listing, a run and its fetch"
+1,2026-12-06T12:14:11Z,assessed,products_collected,all,2571.0,300.0,count,pass,"distinct competitor products, mirrors excluded by design"
+2,2026-12-06T12:14:11Z,assessed,runs_completed,all,51.0,50.0,count,pass,
+3,2026-12-06T12:14:11Z,assessed,run_success_rate,all,78.4,95.0,percent,warn,40 of 51 runs that started
+4,2026-12-06T12:14:11Z,assessed,scheduled_slot_completion,all,72.2,95.0,percent,fail,39 of 54 elapsed scheduled slots reached every operator group; 5 slot(s) never started at all (56 slots in the approved window)
+5,2026-12-06T12:14:11Z,assessed,consecutive_complete_runs,all,38.0,,count,pass,"reported, not judged: the most recent 38 run(s) reached every operator group"
+6,2026-12-06T12:14:11Z,assessed,quarantine_rate,all,1.3,5.0,percent,pass,1174 of 89757 parsed records; most common rule: missing_price (1100)
+7,2026-12-06T12:14:11Z,assessed,unclassified_rate,all,4.6,25.0,percent,pass,119 of 2571 products excluded by the rules
+8,2026-12-06T12:14:11Z,assessed,price_outlier_rate,all,1.2,2.0,percent,pass,"31 products above 10x their category median; counted, not removed - the robustness checks handle them"
+9,2026-12-06T12:14:11Z,assessed,freshness_days,all,0.0,1.0,days,pass,newest observation: 2026-12-06T12:14:05Z
+10,2026-12-06T12:14:11Z,assessed,group_freshness_days,KAMILAS,0.01,1.0,days,pass,newest observation from this group: 2026-12-06T12:04:44Z
+11,2026-12-06T12:14:11Z,assessed,group_freshness_days,LOVEFLOWERS_NET,0.0,1.0,days,pass,newest observation from this group: 2026-12-06T12:13:09Z
+12,2026-12-06T12:14:11Z,assessed,group_freshness_days,PROBUKET,0.0,1.0,days,pass,newest observation from this group: 2026-12-06T12:13:14Z
+13,2026-12-06T12:14:11Z,assessed,group_freshness_days,UZFLORA,0.0,1.0,days,pass,newest observation from this group: 2026-12-06T12:14:05Z
+14,2026-12-06T12:14:11Z,assessed,duplicate_observations,all,0.0,0.0,count,pass,"UNIQUE (listing_id, run_id) should make this impossible"
+15,2026-12-06T12:14:11Z,assessed,orphan_observations,all,0.0,0.0,count,pass,"every observation must trace to a listing, a run and its fetch"
