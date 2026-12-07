@@ -32,3 +32,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Build outputs: the submitted PDF is produced by tools/build_report.py
+docs/report/final-report.html
+docs/report/final-report.pdf
