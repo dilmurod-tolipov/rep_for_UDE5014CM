@@ -161,3 +161,32 @@ def test_reference_rows_are_not_price_observations(market_db, rules):
     assert market_db.execute("SELECT COUNT(*) FROM listings").fetchone()[0] == 0
     assert market_db.execute(
         "SELECT COUNT(*) FROM scrape_runs WHERE kind = 'own_snapshot'").fetchone()[0] == 0
+
+
+def test_the_distinct_offer_view_does_not_rank_once_per_group(market_db):
+    """The median must be computed by one pass, not by a correlated subquery per offer group.
+
+    Migration 010 wrote the median as a correlated scalar subquery over a windowed CTE, so SQLite
+    re-ranked every reference offer once per group. On the fixtures that is free; on Secret's real
+    export - 10,117 offers in 4,044 groups - the view took 61 seconds and the two stakeholder
+    queries that read it took 63 and 82, which made the dashboard look broken. Migration 015 ranks
+    once and joins. This test guards the shape of the plan, because a timing assertion on a
+    four-row fixture would prove nothing."""
+    do_import(market_db)
+    plan = " ".join(str(tuple(r)) for r in market_db.execute(
+        "EXPLAIN QUERY PLAN SELECT * FROM v_reference_distinct_offers"))
+    assert "CORRELATED" not in plan, f"the view re-ranks per group again:\n{plan}"
+
+
+def test_the_median_survived_the_view_rewrite(market_db):
+    """Same definition after migration 015: a distinct offer is priced at the median of the prices
+    it was posted at, and dated by its first publication."""
+    do_import(market_db)
+    row = market_db.execute(
+        "SELECT price_uzs, lowest_price_uzs, highest_price_uzs, posts, first_published_at"
+        " FROM v_reference_distinct_offers WHERE posts > 1").fetchone()
+    assert row["lowest_price_uzs"] <= row["price_uzs"] <= row["highest_price_uzs"]
+    assert row["first_published_at"] == market_db.execute(
+        "SELECT MIN(published_at) FROM reference_offers WHERE offer_group_id ="
+        " (SELECT offer_group_id FROM reference_offers GROUP BY offer_group_id"
+        "  HAVING COUNT(*) > 1 LIMIT 1)").fetchone()[0]

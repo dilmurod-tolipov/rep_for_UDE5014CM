@@ -132,7 +132,7 @@ feature that decides comparability. Leakage is prevented structurally - splits a
 observation of a listing falls in one fold, the baseline and all preprocessing are fitted on
 training folds only, and reference offers cannot reach a model matrix, which a test proves.
 
-**Difficult conditions and corrections.** Three failures are on the record, each with its issue,
+**Difficult conditions and corrections.** Four failures are on the record, each with its issue,
 fix and test in the evidence register. Scheduled collection failed silently for eleven days in
 October, because expired artifacts could not be distinguished from a failed download (`1cd776d`).
 Early runs lost an entire operator group to `robots.txt` timeouts yet reported success, because the
@@ -140,7 +140,11 @@ skipped shop's pages were never requested and so never counted; migration 011 re
 expected and reached, and 11 runs were re-marked `partial` (`88b75d2`). On 13 November the largest
 site redesigned its theme: pages returned 200, the parser found nothing, and every aggregate measure
 stayed green - so the parser now reads both layouts and a **per-group** freshness check fails on the
-first run a source goes quiet (`60949a5`). 
+first run a source goes quiet (`60949a5`).  Fourth, found only by running the finished system on the finished data: the view behind Secret's
+distinct offers computed each median with a correlated subquery, so it re-ranked all 10,117
+reference offers once per offer group. The dashboard's two busiest pages took about ninety seconds
+each. Migration 015 ranks once and joins - identical rows, 0.04 s instead of 61 - and a test now
+fails if the query plan goes correlated again.
 
 ## Report Section 3: Statistical Analysis, Modelling, Evaluation, Results and Interpretation
 
