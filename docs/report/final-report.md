@@ -260,10 +260,13 @@ reported numbers — `python tools/load_snapshot.py data/snapshots/assessed-wind
 followed by `python -m priceintel refresh --db data/report.db --no-collect` and
 `python -m priceintel dashboard`. The snapshot is committed CSV with a manifest and a SHA-256 per
 file, and a round-trip test asserts it is self-contained, after an earlier version was found not to
-be. This procedure was run from a clean `git worktree` checkout of `cp4` on 20 November: 276 tests
-passed, replay reported `integrity: OK`, and the decision reproduced as *"look at roses_mono first —
-the dearest group's median is 243% above the cheapest"*. **[FINALISE: repeat from a clean checkout of
-the final commit and record the date and result.]**
+be. This procedure was run from a clean `git worktree` checkout of the assessed commit on 7 December
+2026, and every step passed: `init-db` applied all 18 migrations to both databases, **335 tests
+passed**, the snapshot replayed with `integrity: OK` including Secret's 10,117 reference offers,
+`refresh --no-collect` rebuilt the analysis and reproduced the decision, and the dashboard served
+all seven pages and the JSON API over HTTP, the slowest in 0.35 s. The price-position comparison
+reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against PROBUKET on roses.
+The only change made after that run was to record its result in this paragraph.
 
 ## Report Section 5: Critical Evaluation, Ethics, Security and Scalability
 

@@ -1,18 +1,25 @@
 # What the report still needs
 
-The draft is `docs/report/final-report.md`. Everything in it is computed from assessed data collected
-9–19 November 2026. These items cannot be settled yet.
+The report is `docs/report/final-report.md`; the submitted PDF is built from it by
+`python tools/build_report.py --commit <hash> --submitted "<date, time>"`.
 
-## Blocking (cannot be written before the date)
+## Done
 
-| # | Item | Earliest date | Who |
-|---|---|---|---|
-| 1 | Collection window closes; final assessed dataset complete | 6 Dec 2026 | automatic (the scheduled workflow stops by date) |
-| 2 | ~~Export~~ **Done 7 Dec:** 17,002 posts, 10,117 priced offers, 120 distinct inside the window | done | — |
-| 3 | ~~Import and re-run~~ **Done 7 Dec:** Q2 answered, six comparisons displayed, reference rows committed to the snapshot so the repo reproduces it | done | — |
-| 4 | Re-run every figure in the report against the final dataset — Sections 2, 3, 5, 6 and Appendix C all cite counts that will change | 7 Dec | me |
-| 5 | Clean-checkout verification of the **final** commit; record the date, the test count and the reproduced decision in Section 4 | after the last commit | me |
-| 6 | Cover page: submission date and time, main report word count, full 40-character final commit hash | at submission | me |
+| # | Item | When |
+|---|---|---|
+| 1 | Collection window closed; final dataset — 51 assessed runs, 88,583 observations | 6 Dec |
+| 2 | Secret's channel exported and imported — 120 distinct in-window offers | 7 Dec |
+| 3 | Q2 answered; every figure in the report re-run on the final data | 7 Dec |
+| 4 | Reference rows added to the committed snapshot, so the repo reproduces Q2 | 7 Dec |
+| 5 | Clean-checkout verification: 335 tests, replay, refresh, dashboard over HTTP | 7 Dec |
+| 6 | Trimmed to ~3,800 words; ER diagram in Appendix C | 7 Dec |
+
+## Left for you, at submission
+
+1. Rebuild the PDF on the day you submit, so the cover page carries that date:
+   `python tools/build_report.py --commit <final hash> --submitted "14 December 2026, 18:00, Asia/Tashkent"`
+2. Open `docs/report/final-report.pdf`, check the first page, upload it to the LMS.
+3. Prepare for the viva.
 
 ## Non-blocking, before submission
 
