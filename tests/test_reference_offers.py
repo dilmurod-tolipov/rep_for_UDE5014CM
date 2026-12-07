@@ -70,7 +70,22 @@ def test_a_price_change_is_recorded_as_an_uncertain_match(market_db):
     assert confidence[102] == "unique"          # the first post of its group
     assert confidence[104] == "exact"           # same caption, same price
     assert confidence[108] == "uncertain"       # same caption, different price
-    assert any("uncertain" in line for line in s.skipped), "the flag must be reported, not silent"
+    assert any("uncertain" in line for line in s.notes), "the flag must be reported, not silent"
+    assert not any("uncertain" in line for line in s.skipped), (
+        "an uncertain offer is stored, so it is a note and not a skip")
+
+
+def test_the_provenance_counts_add_up(market_db):
+    """rows_stored + rows_skipped must equal rows_read. They did not: an uncertain repost was
+    counted as stored AND as skipped, so the import record claimed more rows than the file held -
+    on the real export, 10,117 stored plus 12,498 skipped against 17,002 posts read."""
+    s = do_import(market_db)
+    assert s.rows_stored + s.rows_skipped == s.rows_read
+    row = market_db.execute(
+        "SELECT rows_read, rows_stored, rows_skipped FROM reference_imports").fetchone()
+    assert row["rows_stored"] + row["rows_skipped"] == row["rows_read"]
+    assert row["rows_stored"] == market_db.execute(
+        "SELECT COUNT(*) FROM reference_offers").fetchone()[0], "stored must mean rows in the table"
 
 
 def test_a_distinct_offer_is_summarised_by_the_median_of_its_posted_prices(market_db):

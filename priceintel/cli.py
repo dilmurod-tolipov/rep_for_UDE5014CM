@@ -42,6 +42,10 @@ def cmd_import_reference(args) -> int:
     print(f"  posts read: {s.rows_read}  offers stored: {s.rows_stored}  skipped: {s.rows_skipped}")
     for line in s.skipped[:10]:
         print(f"  - {line}")
+    if s.notes:
+        print(f"  {len(s.notes)} stored offer(s) needed a note, e.g.:")
+        for line in s.notes[:3]:
+            print(f"  . {line}")
     return 0
 
 
@@ -173,7 +177,9 @@ def cmd_analyse(args) -> int:
     tests = hypothesis.groups_differ_within_category(prices)
     for category in sorted({c for c, _ in prices}):
         tests.extend(hypothesis.pairwise_within_category(prices, category))
-    secret = comparison.secret_prices(conn)
+    # Secret's offers must be filtered to the same window as the competitor prices (ADR-007).
+    secret = comparison.secret_prices(conn, window_start=row["window_start"],
+                                      window_end=row["window_end"])
     for (category, group), group_prices in sorted(prices.items()):
         tests.append(hypothesis.secret_versus_group(secret.get(category, []), group_prices,
                                                     category, group))

@@ -72,9 +72,14 @@ class ImportSummary:
     rows_stored: int = 0
     rows_skipped: int = 0
     skipped: list[str] = None
+    # Notes are about offers that WERE stored - an uncertain repost grouping, say. They are not
+    # skips, and counting them as skips made rows_stored + rows_skipped exceed rows_read, which is
+    # a provenance record that does not add up.
+    notes: list[str] = None
 
     def __post_init__(self):
         self.skipped = self.skipped or []
+        self.notes = self.notes or []
 
 
 def _text_of(message: dict) -> str:
@@ -199,11 +204,14 @@ def import_offers(conn, path: Path | str, *, exported_at: str, consent_note: str
                 conn.execute("UPDATE reference_offers SET offer_group_id = ? WHERE offer_id = ?",
                              (offer_id, offer_id))
             if confidence == "uncertain":
-                summary.skipped.append(
+                summary.notes.append(
                     f"post {offer.post_id}: same caption as an earlier offer at a different price "
-                    f"({offer.price_uzs:,} UZS) - grouped, flagged uncertain")
+                    f"({offer.price_uzs:,} UZS) - stored, grouped, flagged uncertain")
             summary.rows_stored += 1
         summary.rows_skipped = len(summary.skipped)
+        assert summary.rows_stored + summary.rows_skipped == summary.rows_read, (
+            f"provenance must add up: {summary.rows_stored} stored + {summary.rows_skipped} "
+            f"skipped != {summary.rows_read} read")
         conn.execute("UPDATE reference_imports SET rows_read = ?, rows_stored = ?, rows_skipped = ?"
                      " WHERE import_id = ?",
                      (summary.rows_read, summary.rows_stored, summary.rows_skipped, import_id))

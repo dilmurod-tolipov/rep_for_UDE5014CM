@@ -75,7 +75,7 @@ catalogue prices in UZS excluding delivery; promotions are recorded but analysed
 |---|---|---|---|
 | O1 | Reliable collection | ≥95% of **scheduled** runs reach every group, counting any that never started | **Not met** — 39 of 54 slots (72.2%); 38 consecutive clean |
 | O2 | Enough evidence | ≥300 listings from ≥4 independent sources | **Met** — 2,571 products, four groups |
-| O3 | Valid comparison | ≥10 usable products each side (plan v2.0) | **[FINALISE after the import]** — two competitor categories qualify |
+| O3 | Valid comparison | ≥10 usable products each side (plan v2.0) | **Met in two categories** — roses and unspecified bouquets; three fall short on Secret's side |
 | O4 | Honest evaluation | State whether a model beats the baseline | **Met** — both do (Section 3) |
 | O5 | Decision support | Dashboard names the category to examine first | **Met** — `/decision`, CP4 |
 
@@ -116,6 +116,12 @@ page load, by `check-integrity` and by the tests. Schema changes are numbered mi
 on application; retrieval is through five named stakeholder queries and a JSON API. Two parts of the schema hold no real rows and are built so that cannot be faked: Secret's
 operational rows are declared fixtures, and `shop_delivery_terms` ships empty because an invented
 fee would be fabricated evidence about a named business (ADR-009). 
+
+Secret's own prices are reference data, not primary: one Telegram Desktop export of the shop's
+public channel, taken on 7 December. Of 17,002 posts, 10,117 carried a price the extractor
+recognised and 6,885 did not, almost all because the post advertises no price at all. Reposts
+are collapsed by normalised title, which leaves **120 distinct Secret offers inside the
+window**. The import records the file's SHA-256, the export date and the basis for use.
 
 **Cleaning, transformation and features.** `python -m priceintel pipeline` builds one analysis row
 per product and records every decision it makes: of 2,571 products, 119 matched no analysis
@@ -167,13 +173,29 @@ PROBUKET is 1,152,350 UZS above LOVEFLOWERS_NET (p = 2.0 × 10⁻⁴, probabilit
 **Secret's price position (Q2).** The approved estimand is 100 x (Secret median / competitor
 median - 1) per category and operator group, with a percentile bootstrap interval (B = 5,000)
 in which Secret's sample is drawn once per replicate and reused across that category's groups,
-so the intervals share one draw. Secret's offers are reference data, imported once from an
-export of the shop's public channel after the collection window closed, and they are excluded
-from every model matrix by a test. A comparison is displayed only where both sides hold at
-least ten usable products; the rest report `insufficient_evidence` with both counts.
-**[FINALISE: import the export and report the comparisons with their intervals.]** The
-competitor medians either way: in roses, LOVEFLOWERS_NET 475,000 UZS against PROBUKET
-1,627,350 UZS.
+so the intervals share one draw. Both sides are restricted to the same 28 days. Two categories
+clear ten usable products on each side; the other three fail on Secret's side, and potted
+plants has no Secret offer in the window at all.
+
+| Category | Against | Secret | Competitor | Difference | 95% CI |
+|---|---|---|---|---|---|
+| Roses and mono-bouquets | LOVEFLOWERS_NET | 2,430,000 | 475,000 | **+412%** | [313, 527] |
+| Roses and mono-bouquets | PROBUKET | 2,430,000 | 1,627,350 | +49% | [-4, 99] |
+| Roses and mono-bouquets | pooled | | | **+231%** | [165, 294] |
+| Bouquets, unspecified | UZFLORA | 2,515,000 | 774,612 | **+225%** | [134, 277] |
+| Bouquets, unspecified | PROBUKET | 2,515,000 | 1,740,452 | +45% | [-1, 83] |
+| Bouquets, unspecified | pooled | | | **+135%** | [71, 174] |
+
+**Secret is the dearest shop in this comparison.** Against the two budget operators the gap is
+large and the interval is far from zero: its median rose bouquet is roughly five times
+LOVEFLOWERS_NET's and its median unspecified bouquet more than three times UZFLORA's, and
+permutation tests agree (Holm-adjusted p = 0.0001 in both). Against PROBUKET, the one premium
+operator, the picture is different and must be read carefully: the point estimates are +49%
+and +45%, but **both bootstrap intervals include zero** while the permutation tests reject at
+5% (p = 0.007 and p = 0.033). The two disagree because they ask different questions of a small,
+skewed sample - 19 and 35 competitor products against 27 and 24 Secret offers. The honest
+reading is that Secret is clearly dearer than the budget shops and **not distinguishable from
+PROBUKET** on this evidence.
 
 **What the comparison does not establish.** A category median compares the *assortments* two shops
 advertise, not two equivalent products. Secret's posts rarely name a flower type and never a stem
@@ -317,8 +339,10 @@ too thin. Both models beat the category-median baseline (MAE 368,570 UZS, MdAPE 
 group, 72.2% against the approved 95%, counting five slots that never started at all, from
 `robots.txt` timeouts and a site redesign; both were fixed and the last 38 runs are clean, but
 with 15 failed slots on the record the target would have needed 300 slots to recover, more than
-the window holds. The main limitation is that Secret's side is a single dated
-snapshot against four weeks of collected competitor prices. The recommendation is to treat the
+the window holds. Q2 is answered: Secret prices at the top of this sample, roughly five
+times LOVEFLOWERS_NET on roses and three times UZFLORA on bouquets, and not distinguishable
+from PROBUKET. The main limitation on that answer is that Secret's side is a single dated
+snapshot of 120 offers against four weeks of collected competitor prices. The recommendation is to treat the
 findings as a statement about four sampled shops and act on them only as a prompt to inspect a
 category.
 

@@ -1,0 +1,2 @@
+import_id,source_kind,file_name,file_sha256,exported_at,imported_at,purpose,rows_read,rows_stored,rows_skipped,consent_note
+1,telegram_export,result.json,d9e43386ab1bc599be8b07aa984871ff42da5e882e46ba39c15a4628c12c8a79,2026-12-07,2026-12-07T06:35:27Z,assessed,17002,10117,6885,"Prices published publicly by Secret on its own channel (t.me/secret_flowersuz); one manual Telegram Desktop export, used as published; post date, link, price and short title only (ADR-010)"

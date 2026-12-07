@@ -256,9 +256,20 @@ def store(conn, pipeline_run_id: int, results: list[Comparison], *, variant: str
 def run_comparison(conn, pipeline_run_id: int, *, min_items: int = MIN_ITEMS,
                    replicates: int = BOOTSTRAP_REPLICATES, variant: str = "main",
                    **subset) -> list[Comparison]:
-    """Build both sides from the database, compare, and store the result."""
+    """Build both sides from the database, compare, and store the result.
+
+    Both sides must cover the same dates. ADR-007: "The 28-day comparison uses Secret offers dated
+    inside the window; offers outside it are available for context only and labelled as historical."
+    The window comes from the pipeline run, so the competitor side and Secret's side cannot drift
+    apart. Before this was passed, Secret's median was taken over the **whole channel history** -
+    for the real export, four years and 1,460 bouquet posts against 28 days of competitor prices,
+    which is not a price position but a comparison of different periods."""
+    window = conn.execute(
+        "SELECT window_start, window_end FROM pipeline_runs WHERE pipeline_run_id = ?",
+        (pipeline_run_id,)).fetchone()
     competitor = competitor_prices(conn, pipeline_run_id, **subset)
-    secret = secret_prices(conn)
+    secret = secret_prices(conn, window_start=window["window_start"],
+                           window_end=window["window_end"])
     results = compare(competitor, secret, min_items=min_items, replicates=replicates)
     store(conn, pipeline_run_id, results, variant=variant, replicates=replicates)
     return results

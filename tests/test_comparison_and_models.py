@@ -204,3 +204,37 @@ def test_models_never_see_a_reference_offer(dataset):
     assert all(r["operator_group"] != "SECRET" for r in rows)
     sources = {r[0] for r in conn.execute("SELECT DISTINCT source_type FROM price_observations")}
     assert sources == {"scrape"}
+
+
+def test_both_sides_of_the_comparison_cover_the_same_window(dataset):
+    """Secret's median must be taken over the window the competitor prices cover.
+
+    It was not: `run_comparison` called `secret_prices(conn)` with no window, so Secret's side used
+    the whole channel history. On the real export that meant four years of posts against 28 days of
+    competitor prices - a comparison of different periods wearing the clothes of a price position.
+    """
+    market_db, run_id = dataset
+    rules = load_rules(config.CATEGORY_RULES_FILE)
+    window = market_db.execute(
+        "SELECT window_start, window_end FROM pipeline_runs WHERE pipeline_run_id = ?",
+        (run_id,)).fetchone()
+
+    import_id = market_db.execute(
+        "INSERT INTO reference_imports (source_kind, file_name, file_sha256, exported_at,"
+        " imported_at, consent_note, purpose, rows_read, rows_stored, rows_skipped)"
+        " VALUES ('csv', 'f.csv', ?, '2026-12-07', '2026-12-07T10:00:00Z', 'test', 'test', 2, 2, 0)"
+        " RETURNING import_id", ("c" * 64,)).fetchone()[0]
+    for offer_id, published_at, price in ((1, "2026-11-20T10:00:00Z", 500_000),      # in window
+                                          (2, "2023-05-01T10:00:00Z", 50_000)):      # years before
+        market_db.execute(
+            "INSERT INTO reference_offers (offer_id, import_id, post_id, post_url, published_at,"
+            " title, price_uzs, raw_price_text, offer_group_id, category, rules_version,"
+            " match_confidence) VALUES (?, ?, ?, ?, ?, ?, ?, '-', ?, 'roses_mono', ?, 'unique')",
+            (offer_id, import_id, offer_id, f"https://t.me/secret_flowersuz/{offer_id}",
+             published_at, f"Offer {offer_id}", price, offer_id, rules.version))
+
+    windowed = comparison.secret_prices(market_db, window_start=window["window_start"],
+                                        window_end=window["window_end"])
+    assert windowed["roses_mono"] == [500_000.0], "only the in-window offer may count"
+    everything = comparison.secret_prices(market_db)
+    assert len(everything["roses_mono"]) == 2, "unfiltered still sees the historical offer"
