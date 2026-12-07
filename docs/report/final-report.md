@@ -73,7 +73,7 @@ catalogue prices in UZS excluding delivery; promotions are recorded but analysed
 
 | # | Objective | Success criterion | Achieved to date |
 |---|---|---|---|
-| O1 | Reliable collection | ≥95% of **scheduled** runs reach every group, counting any that never started | **Not met** — 23 of 34 slots (67.6%); 22 consecutive clean |
+| O1 | Reliable collection | ≥95% of **scheduled** runs reach every group, counting any that never started | **Not met** — 39 of 54 slots (72.2%); 38 consecutive clean |
 | O2 | Enough evidence | ≥300 listings from ≥4 independent sources | **Met** — 2,571 products, four groups |
 | O3 | Valid comparison | ≥10 usable products each side (plan v2.0) | **[FINALISE after the import]** — two competitor categories qualify |
 | O4 | Honest evaluation | State whether a model beats the baseline | **Met** — both do (Section 3) |
@@ -95,10 +95,11 @@ runs it twice a day and derives the run's `purpose` from the date, so assessed a
 cannot be confused by hand (ADR-005). Every HTTP attempt is logged with its status, size, duration
 and SHA-256 content hash; every observation points at the fetch that produced it, the run, and the
 run's git commit plus a dirty flag, and a `CHECK` constraint refuses an assessed run from modified
-code. By 26 November the system had made 3,120 logged requests across 35 assessed runs, storing
-45,852 observations of 2,571 distinct products against an approved target of 300. Records failing
-validation are not discarded but written to `rejected_records` with the rule that failed: 1.5% of
-parsed records, almost all because the shop advertised no price. **[FINALISE on the final dataset.]**
+code. Across the whole window the system made 5,590 logged requests (5,525
+returning HTTP 200) in 51 assessed runs, storing 88,583 observations of 2,571 distinct products
+against an approved target of 300. Records failing validation are not discarded but written to
+`rejected_records` with the rule that failed: 1,174 of 89,757 parsed records (1.3%), 1,100 of
+them because the shop advertised no price.
 
 **Database design.** Two SQLite databases, drawn in Appendix C. `market_intel` holds the collection
 chain `shops` -> `listings` -> `price_observations`, with `scrape_runs`, `fetch_log` and
@@ -119,7 +120,7 @@ fee would be fabricated evidence about a named business (ADR-009).
 **Cleaning, transformation and features.** `python -m priceintel pipeline` builds one analysis row
 per product and records every decision it makes: of 2,571 products, 119 matched no analysis
 category, 298 are priced per stem and so are not comparable with whole arrangements, 1,396 advertise
-only a starting price ("от"), and 47 were flagged as outliers - leaving **758 usable products**.
+only a starting price ("от"), and 50 were flagged as outliers - leaving **758 usable products**.
 Three choices were corrected after seeing real data. Starting prices are **kept and labelled**, not
 dropped: dropping them silently removed most of the largest operator group. Outliers are **flagged,
 never removed**, and judged within one category and one operator group, because judging them across
@@ -147,20 +148,20 @@ first run a source goes quiet (`60949a5`).
 `docs/analysis/figures/` (coverage, median price, price distribution, observations per day,
 the spread between groups, and discounting). They show a market whose advertised
 prices are extremely right-skewed: within usable products the roses category spans
-25,000–31,031,000 UZS, and skewness inside a single group reaches 6.3. Coverage is also very uneven: 484 of the 758 usable products are
+25,000–31,031,000 UZS, and skewness inside a single group reaches 6.2. Coverage is also very uneven: 484 of the 758 usable products are
 mono-flower roses, and 2,346 of the 2,571 collected come from one operator group.
 
 **Hypothesis test (Q1).** For each category, H0 is that the operator groups' price distributions are
 the same, tested by Kruskal–Wallis (Kruskal and Wallis, 1952) across groups holding at least ten
 usable products, with Holm correction across categories (Holm, 1979) and ε² as the effect size. Two
 categories qualified and both reject H0: unspecified bouquets, H = 34.45, p = 4.4 × 10⁻⁹ (Holm-adjusted
-8.8 × 10⁻⁹), ε² = 0.263, n = 129; mono-flower roses, H = 25.21, p = 5.1 × 10⁻⁷, ε² = 0.050, n = 484.
+8.8 × 10⁻⁹), ε² = 0.263, n = 129; mono-flower roses, H = 24.26, p = 8.4 × 10⁻⁷, ε² = 0.048, n = 484.
 Assumptions are recorded with each result rather than assumed: for bouquets the group shapes are
 comparable (skewness 3.9 and 5.9; IQR/median 1.07 and 0.69), so the result reads as a difference in
 level, while for roses the shapes differ, so it is reported as stochastic dominance, not a median
 difference. Pairwise permutation tests (10,000 permutations) size the gap: in bouquets PROBUKET's
 median is 965,840 UZS above UZFLORA's (p = 1.0 × 10⁻⁴, probability of superiority 0.84), and in roses
-PROBUKET is 1,152,350 UZS above LOVEFLOWERS_NET (p = 2.0 × 10⁻⁴). Three categories report
+PROBUKET is 1,152,350 UZS above LOVEFLOWERS_NET (p = 2.0 × 10⁻⁴, probability of superiority 0.17). Three categories report
 **insufficient evidence** with the reason, which is designed behaviour, not a failure.
 
 **Secret's price position (Q2).** The approved estimand is 100 x (Secret median / competitor
@@ -190,14 +191,14 @@ leave-one-group-out and chronological splits also stored. Pooled results:
 
 | Model | MAE (UZS) | MdAPE (%) |
 |---|---|---|
-| Category-median baseline | 850,985 | 57.2 |
-| Ridge regression | 368,570 | 32.9 |
-| Decision tree | 395,797 | 25.1 |
+| Category-median baseline | 881,400 | 57.4 |
+| Ridge regression | 327,697 | 29.0 |
+| Decision tree | 367,044 | 24.9 |
 
 Both beat the baseline. Ridge is better on absolute error, the tree on relative error — consistent
 with a skewed target in which the tree isolates the cheapest segment well but is penalised on a few
-very expensive bouquets. Error analysis by category shows where they are weak: for potted plants the
-tree's MdAPE is 22.2% against ridge's 114.7%, on 17 products — too few to report as a finding.
+very expensive bouquets. Error analysis by category shows where they are weak: for potted plants both models are far worse than
+anywhere else, on 17 products — too few to report as a finding.
 
 **Robustness and uncertainty.** Nine checks run with the analysis. Dropping each operator group in
 turn is the decisive one: **removing PROBUKET leaves no category with two qualifying groups, so every
@@ -206,8 +207,9 @@ which still differs; so does restricting to products whose price unit the shop s
 inferred. Excluding the flagged outliers leaves both results significant. The window-half check
 cannot yet discriminate, as all current products were first seen in the first half. The ninth check
 asks whether the findings are an artefact of which shops happened to answer, since eleven runs lost
-a group. Restricted to the 14 days on which **every** group reported - 7.7% of regular-price observations
-discarded, every remaining product re-priced from those days alone - both categories still differ
+a group. Restricted to the 24 days on which **every** group reported - 4.7% of
+regular-price observations discarded and every product re-priced from those days alone, no
+product being lost because each was seen on at least one of them - both categories still differ
 and no category median moves at all. The conclusions do not depend on the incomplete days.
 
 **Interpretation against the decision.** The honest reading is narrow. Two categories show that these
@@ -306,15 +308,16 @@ definite prices, which is what would make more than two categories testable.
 
 ## Report Section 6: Conclusion, Professional Communication, Referencing and AI Use
 
-**Conclusion.** Objectives O2–O5 were met: the system collects its own primary data (2,571 distinct
-products, 23,144 observations, each traceable to its request, run and commit), and produces a dated
+**Conclusion.** Objectives O2–O5 were met: the system collects its own primary data (2,571 distinct products, 88,583
+observations, each traceable to its request, run and commit), and produces a dated
 answer to the owner's question of where to look — two categories in which the sampled shops
 demonstrably do not price alike, a 243% spread in roses, and three where the evidence is explicitly
 too thin. Both models beat the category-median baseline (MAE 368,570 UZS, MdAPE 25.1%, against
-850,985 UZS and 57.2%). O1 was **not** met: 23 of 34 scheduled runs reached every operator group,
-67.6% against the approved 95%, counting one slot that never started at all, from `robots.txt`
-timeouts and a site redesign; both are fixed and the last 22 runs are clean, but with 11 failures on
-the record the target would need 220 runs to recover and is unreachable inside the window. The main limitation is that Secret's side is a single dated
+850,985 UZS and 57.2%). O1 was **not** met: 39 of 54 elapsed scheduled runs reached every operator
+group, 72.2% against the approved 95%, counting five slots that never started at all, from
+`robots.txt` timeouts and a site redesign; both were fixed and the last 38 runs are clean, but
+with 15 failed slots on the record the target would have needed 300 slots to recover, more than
+the window holds. The main limitation is that Secret's side is a single dated
 snapshot against four weeks of collected competitor prices. The recommendation is to treat the
 findings as a statement about four sampled shops and act on them only as a prompt to inspect a
 category.
@@ -403,15 +406,20 @@ matter are explained in Section 2.
 
 ## Appendix D — Data-quality checks and selected test results
 
-Twelve checks on the assessed data, recorded as 15 rows because per-group freshness is measured
-once per operator group. **[FINALISE: re-run on the final dataset.]** On 26 November 2026: products
-collected 2,571 (threshold 300) **pass**; runs completed 35 (threshold 50) **fail**;
-scheduled-slot completion 67.6% (threshold 95%) **fail** — 23 of 34 elapsed slots, one of which
-never started; run success rate of the runs that started 68.6% **fail**; consecutive complete runs
-22 (reported, not judged); quarantine rate 1.5% (≤5%) pass; unclassified rate 4.6% (≤25%) pass;
-price-outlier rate 1.2% (≤2%) pass; freshness and per-group freshness, four groups, all pass;
-duplicate observations 0 pass; orphan observations 0 pass. Overall **fail**, driven by the
-collection-volume and reliability criteria.
+Twelve checks on the final assessed dataset, recorded as 15 rows because per-group freshness is
+measured once per operator group. Collection closed on 6 December 2026: products collected 2,571
+(threshold 300) **pass**; runs completed 51 (threshold 50) **pass**; scheduled-slot completion
+72.2% (threshold 95%) **fail** — 39 of 54 elapsed slots, five of which never started; run
+success rate of the runs that started 78.4% **warn**; consecutive complete runs 38 (reported, not
+judged); quarantine rate 1.3% (≤5%) pass; unclassified rate 4.6% (≤25%) pass; price-outlier
+rate 1.2% (≤2%) pass; freshness 0.75 days and per-group freshness, four groups, all pass;
+duplicate observations 0 pass; orphan observations 0 pass. Overall **fail**, on the one
+reliability criterion.
+
+The last scheduled slot is worth naming, because it shows the measure working. It fired seven
+hours late, at 03:23 Tashkent on 7 December, by which time the local date had passed the approved
+window — so the workflow labelled that run `dev` and its data is excluded. The slot counts as
+not completed, which is the honest reading: it produced no assessed data.
 
 Full test output, run logs and per-run coverage are in the repository rather than here:
 `python -m pytest -q` (331 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.

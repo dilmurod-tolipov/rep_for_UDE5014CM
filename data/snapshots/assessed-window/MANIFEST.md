@@ -2,7 +2,11 @@
 
 - Taken at: 2026-12-06T12:14:13Z
 - Collected by commit: `0c2f1d047d84023c94f85ccde8006645a8767fd2` (working tree modified)
-- Purpose filter: `assessed` - no run of any other purpose is included
+- Purpose filter: `assessed` - every observation and every fetch is from an assessed run. Two
+  development runs appear because 2,066 listings name one as the run that first saw that
+  product; they bring no observations and no fetches, and nothing from them reaches the
+  analysis. The file is loadable with foreign keys enforced, which is why they are here.
+  *(Wording corrected 2026-12-07; the CSV files and their hashes are unchanged.)*
 - Secret reference offers included: no
 
 Every row here was produced by this project's own collectors. `scrape_runs` names the git

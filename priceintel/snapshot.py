@@ -119,7 +119,13 @@ def write_snapshot(conn, out_dir: Path | str, *, purpose: str = "assessed",
         "",
         f"- Taken at: {taken_at}",
         f"- Collected by commit: `{commit}`{' (working tree modified)' if dirty else ''}",
-        f"- Purpose filter: `{purpose}` - no run of any other purpose is included",
+        # Precision matters here: a run of another purpose IS included when a listing records it as
+        # the run that first saw the product, because the snapshot has to be loadable with foreign
+        # keys on. Such a run brings no observations and no fetches, so it cannot reach the
+        # analysis; saying "no run of any other purpose is included" would have been untrue.
+        f"- Purpose filter: `{purpose}` - every observation and every fetch is from a `{purpose}` "
+        f"run. A run of another purpose appears only where a listing names it as the run that "
+        f"first saw that product, which keeps the file loadable with foreign keys enforced.",
         f"- Secret reference offers included: {'yes' if include_reference else 'no'}",
         "",
         "Every row here was produced by this project's own collectors. `scrape_runs` names the git",
