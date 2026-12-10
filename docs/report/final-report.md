@@ -240,7 +240,7 @@ with the evidence one click away on the Analysis and Models pages. The dashboard
 function, which is why most of it is testable without a running server, and where no analysis has
 been built it names the command to run instead of showing a blank page.
 
-**Testing.** **331 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
+**Testing.** **336 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
 parser, price validation, category rules and feature extraction; data-validation tests for invalid,
 boundary and failure cases (out-of-range prices, missing prices, a currency served in USD, a run
 refused from modified code, a shop that returns 200 with no products); and 14 end-to-end tests in
@@ -260,8 +260,8 @@ reported numbers — `python tools/load_snapshot.py data/snapshots/assessed-wind
 followed by `python -m priceintel refresh --db data/report.db --no-collect` and
 `python -m priceintel dashboard`. The snapshot is committed CSV with a manifest and a SHA-256 per
 file, and a round-trip test asserts it is self-contained, after an earlier version was found not to
-be. This procedure was run from a clean `git worktree` checkout of the assessed commit on 7 December
-2026, and every step passed: `init-db` applied all 18 migrations to both databases, **335 tests
+be. This procedure was run from a clean `git worktree` checkout of the assessed commit on 10 December
+2026, and every step passed: `init-db` applied all 19 migrations to both databases, **336 tests
 passed**, the snapshot replayed with `integrity: OK` including Secret's 10,117 reference offers,
 `refresh --no-collect` rebuilt the analysis and reproduced the decision, and the dashboard served
 all seven pages and the JSON API over HTTP, the slowest in 0.35 s. The price-position comparison
@@ -336,7 +336,7 @@ scaffolded the pre-approval React demo storefront, disclosed as existing work an
 evidence. **Claude Code (Opus)** was used throughout the assessed work: to review the proposal
 against the brief, to write the collector, migrations, category rules, feature extraction, cleaning
 pipeline, statistics, dashboard and tests, and to draft documentation and emails for my review. I directed the design decisions, chose the hypothesis
-design, and sent all correspondence myself. AI output was verified, not accepted: by tests (331, several written to reproduce a defect before
+design, and sent all correspondence myself. AI output was verified, not accepted: by tests (336, several written to reproduce a defect before
 fixing it), by running the code against live pages, and by mutation checks in which a deliberately
 broken rule was confirmed to fail tests. Errors
 caught that way are logged — a classifier reading a URL slug as a section, a potted orchid read as a
@@ -422,7 +422,7 @@ window — so the workflow labelled that run `dev` and its data is excluded. The
 not completed, which is the honest reading: it produced no assessed data.
 
 Full test output, run logs and per-run coverage are in the repository rather than here:
-`python -m pytest -q` (331 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
+`python -m pytest -q` (336 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
 
 ## Appendix E — AI Use Declaration log references
 
