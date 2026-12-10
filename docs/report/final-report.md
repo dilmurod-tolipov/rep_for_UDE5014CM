@@ -261,7 +261,7 @@ followed by `python -m priceintel refresh --db data/report.db --no-collect` and
 `python -m priceintel dashboard`. The snapshot is committed CSV with a manifest and a SHA-256 per
 file, and a round-trip test asserts it is self-contained, after an earlier version was found not to
 be. This procedure was run from a clean `git worktree` checkout of the assessed commit on 10 December
-2026, and every step passed: `init-db` applied all 19 migrations to both databases, **336 tests
+2026, and every step passed: `init-db` applied all 18 migrations to both databases, **336 tests
 passed**, the snapshot replayed with `integrity: OK` including Secret's 10,117 reference offers,
 `refresh --no-collect` rebuilt the analysis and reproduced the decision, and the dashboard served
 all seven pages and the JSON API over HTTP, the slowest in 0.35 s. The price-position comparison
@@ -393,8 +393,8 @@ verification → closure chains.
 | LO | Evidence | Where |
 |---|---|---|
 | LO1 data-mining lifecycle | ADR-001–008, approval record, four checkpoint records | Sections 1, 5, 6; `docs/decisions/` |
-| LO2 database and collection | Two schemas with STRICT tables and constraints, 13 migrations, provenance chain, ten recorded quality checks, five stakeholder queries, snapshot replay | Section 2, 4; CP1, CP2 |
-| LO5 statistical analysis | Kruskal–Wallis with Holm and assumption checks, permutation tests, bootstrap B = 5,000, baseline plus two models under grouped CV, eight robustness checks | Section 3; CP3 |
+| LO2 database and collection | Two schemas with STRICT tables and constraints, 18 migrations, provenance chain, ten recorded quality checks, five stakeholder queries, snapshot replay | Section 2, 4; CP1, CP2 |
+| LO5 statistical analysis | Kruskal–Wallis with Holm and assumption checks, permutation tests, bootstrap B = 5,000, baseline plus two models under grouped CV, nine robustness checks | Section 3; CP3 |
 
 ## Appendix C — Entity-relationship diagram
 
