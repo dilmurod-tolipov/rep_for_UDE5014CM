@@ -275,7 +275,9 @@ def cmd_query(args) -> int:
     if conn is None:
         return 1
     params = {"rules_version": args.rules_version, "purpose": args.purpose,
-              "min_items": args.min_items, "limit": args.limit}
+              "min_items": args.min_items, "limit": args.limit,
+              "window_start": config.APPROVED_WINDOW_START,
+              "window_end": config.APPROVED_WINDOW_END}
     if params["rules_version"] is None:
         from priceintel.analysis.categories import load_rules
         params["rules_version"] = load_rules(args.rules).version

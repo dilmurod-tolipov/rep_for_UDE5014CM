@@ -5,7 +5,7 @@
 -- the pair clears the minimum of :min_items on both sides. Counting is over listings and offer
 -- groups, never over observations or posts, so repeated snapshots and reposts cannot inflate it.
 --
--- Parameters: :rules_version, :purpose, :min_items
+-- Parameters: :rules_version, :purpose, :min_items, :window_start, :window_end
 
 WITH competitor AS (
     SELECT c.category, s.operator_group, COUNT(DISTINCT l.listing_id) AS n_products
@@ -22,6 +22,8 @@ WITH competitor AS (
 secret AS (
     SELECT category, COUNT(*) AS n_offers
     FROM v_reference_distinct_offers
+    -- Same window as the competitor side, for the same reason (ADR-007).
+    WHERE date(first_published_at) BETWEEN date(:window_start) AND date(:window_end)
     GROUP BY category
 )
 SELECT c.category,

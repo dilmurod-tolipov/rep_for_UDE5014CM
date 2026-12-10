@@ -20,7 +20,10 @@ RULES_VERSION = load_rules(config.CATEGORY_RULES_FILE).version
 
 
 def params(**over):
-    base = {"rules_version": RULES_VERSION, "purpose": "test", "min_items": 3, "limit": 20}
+    base = {"rules_version": RULES_VERSION, "purpose": "test", "min_items": 3, "limit": 20,
+            # The window every query that touches Secret's side must hold both sides to.
+            # Wide enough to cover this fixture's dates; the real window is in config.
+            "window_start": "2026-10-01", "window_end": "2026-11-30"}
     return base | over
 
 
@@ -124,3 +127,21 @@ def test_discounts_use_the_latest_observation_only(market):
 def test_a_missing_parameter_is_refused_rather_than_guessed(market):
     with pytest.raises(QueryError, match="needs parameter"):
         run(market, QUERIES["01_price_position_by_category"], {"purpose": "test"})
+
+
+def test_the_secret_side_is_held_to_the_window(market):
+    """Both sides of the price-position query must cover the same dates.
+
+    They did not: the Secret CTE read v_reference_distinct_offers with no date filter, so on the
+    real export it took a median over four years of posts while the competitor side covered the
+    28-day window. Running the query during viva practice is what exposed it - it reported 1,460
+    Secret offers where the report said 24."""
+    columns, rows = run(market, QUERIES["01_price_position_by_category"], params())
+    inside = {r[columns.index("secret_offers")] for r in rows}
+    assert inside == {3}, "all three fixture offers are inside the wide window"
+
+    # Now a window that ends before the offers were published: Secret's side must empty out.
+    _, narrow = run(market, QUERIES["01_price_position_by_category"],
+                    params(window_start="2026-10-01", window_end="2026-10-31"))
+    assert all(r[columns.index("secret_offers")] == 0 for r in narrow), (
+        "an offer published outside the window cannot count towards the comparison")

@@ -26,8 +26,12 @@ class Selection:
     limit: int = 20
 
     def as_params(self) -> dict:
+        # The approved window is a parameter like any other, so a query that compares Secret with
+        # the competitors can hold both sides to the same dates (ADR-007).
         return {"purpose": self.purpose, "rules_version": self.rules_version,
-                "min_items": self.min_items, "limit": self.limit}
+                "min_items": self.min_items, "limit": self.limit,
+                "window_start": config.APPROVED_WINDOW_START,
+                "window_end": config.APPROVED_WINDOW_END}
 
 
 @dataclass

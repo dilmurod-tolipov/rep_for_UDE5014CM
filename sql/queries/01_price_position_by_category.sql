@@ -10,7 +10,8 @@
 -- SQLite has no median(), so every median here uses the same pattern: number the rows in order with
 -- ROW_NUMBER(), count them with COUNT(*) OVER (), then average the middle one or two rows.
 --
--- Parameters: :rules_version, :purpose (dev or assessed), :min_items (10 in the plan)
+-- Parameters: :rules_version, :purpose (dev or assessed), :min_items (10 in the plan),
+--             :window_start, :window_end
 
 WITH
 -- One row per observation, with the regular price: when a sale is shown the old price is the
@@ -63,7 +64,11 @@ secret_ranked AS (
            ROW_NUMBER() OVER (PARTITION BY category ORDER BY price_uzs) AS rn,
            COUNT(*)     OVER (PARTITION BY category)                    AS n
     FROM v_reference_distinct_offers
+    -- Both sides must cover the same dates, or this is a comparison of different periods: the
+    -- competitor side is the approved window, so Secret's is too (ADR-007). Without this the
+    -- median was taken over the whole channel history - four years against 28 days.
     WHERE category IS NOT NULL
+      AND date(first_published_at) BETWEEN date(:window_start) AND date(:window_end)
 ),
 secret AS (
     SELECT category,
