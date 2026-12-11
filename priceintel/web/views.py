@@ -238,7 +238,8 @@ def _page(path: str, title: str, subtitle: str, body: str, *, status: int = 200)
             f'<nav>{nav}</nav></div></header><main class="wrap">'
             f'<h2>{escape(title)}</h2><p class="sub">{subtitle}</p>{body}'
             f'<footer>Data collected by this project\'s own scrapers. Secret\'s own offers are '
-            f'reference data, imported from the owner\'s export, and are never used in any model. '
+            f'reference data, imported from an export of its public channel, and are never used in '
+            f'any model. '
             f'Figures describe the sampled shops and window only.</footer>'
             f'</main></body></html>')
     return Response(html, status)
@@ -446,9 +447,11 @@ def page_decision(db: Databases, sel: Selection) -> Response:
     body.append(
         f'<p class="note">Secret\'s own position: '
         + (f'{len(displayed)} comparison(s) displayed.' if displayed else
-           'not yet available. Secret\'s offers are imported once from the owner\'s export after '
-           'the collection window closes, so every Secret comparison currently reads insufficient '
-           'evidence. The figures above compare the sampled competitors with each other.')
+           'not available for any category. Secret\'s offers are imported once from an export of '
+           'its public channel taken after the collection window closes; where a category has '
+           'fewer offers or competitor products than the minimum, its comparison reads '
+           'insufficient evidence. The figures above compare the sampled competitors with each '
+           'other.')
         + ' Differences describe the observed assortments of these shops in this window; they do not '
           'show that equivalent bouquets are priced differently.</p>')
     return _page("/decision", "What to look at",
