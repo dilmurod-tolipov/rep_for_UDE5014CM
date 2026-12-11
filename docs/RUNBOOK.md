@@ -1,8 +1,12 @@
 # Running this project on a machine that has never seen it
 
-Every command below was run on 11 December 2026 on a clean clone of commit
-`eee586c` into an empty folder, and the timings and outputs are what that run
-produced. Nothing here is from memory.
+Every command below was run on a clean clone of this repository into an empty
+folder, and the timings and outputs are what those runs produced. Nothing here
+is from memory. The procedure was carried out twice: on 11 December 2026, which
+is when it exposed the stakeholder-query defect recorded in
+`docs/evidence-register.md`, and again on 12 December 2026 against the committed
+state, where query 01 and the dashboard's Price position page both returned
++411.6% in agreement with the report.
 
 **You need:** Python 3.13 (`python --version` must say 3.13.x), Git, and an
 internet connection for one step only (`pip install`). No accounts, no API keys,
@@ -94,7 +98,9 @@ migration file has been edited it stops with an error, by design.
 python -m pytest -q
 ```
 
-Expected: **338 passed**. No test touches the network; the collection tests pass
+Expected: **338 passed**, in roughly one to two minutes (the suite was run
+thirteen times while this runbook was written, always 338, between 57 s and
+108 s depending on the machine's state). No test touches the network; the collection tests pass
 a scripted fetcher that returns saved HTML, including real pages saved from the
 four shops.
 
@@ -185,7 +191,8 @@ python -m priceintel dashboard --db data\replay.db
 Then open **http://127.0.0.1:8000**. Nine pages: Overview, What to look at,
 Price position, Analysis, Models, Coverage, Price changes, Market and discounts,
 Data quality. All nine returned HTTP 200 on the clean clone, the slowest in
-0.52 seconds.
+1.5 seconds. Timings vary by a factor of two or three depending on what the
+operating system has cached; anything under a few seconds is normal.
 
 Any query is also available as JSON:
 
@@ -260,7 +267,7 @@ from every assessed figure.
 | `pytest` (338 tests) | 57 s |
 | Load snapshot | 8 s |
 | `refresh --no-collect` | 4.3 s |
-| Dashboard, slowest page | 0.52 s |
+| Dashboard, slowest page | 1.5 s |
 
 Total, from nothing to a working dashboard showing the report's figures: about
 three and a half minutes of commands, plus the clone and the install.

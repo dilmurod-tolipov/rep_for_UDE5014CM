@@ -266,7 +266,7 @@ every step passed. A new virtual environment installed the pinned dependencies, 
 all 18 migrations, **338 tests passed**, the snapshot replayed with `integrity: OK` including
 Secret's 10,117 reference offers, `refresh --no-collect` rebuilt the analysis in 4.3 s and
 reproduced the decision, and the dashboard served all nine pages and the JSON API, the slowest in
-0.52 s. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
+1.5 s. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
 PROBUKET on roses. Stakeholder query 01 did not, which is recorded in Appendix A and fixed.
 
 ## Report Section 5: Critical Evaluation, Ethics, Security and Scalability
