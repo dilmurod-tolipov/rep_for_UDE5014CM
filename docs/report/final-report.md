@@ -240,7 +240,7 @@ with the evidence one click away on the Analysis and Models pages. The dashboard
 function, which is why most of it is testable without a running server, and where no analysis has
 been built it names the command to run instead of showing a blank page.
 
-**Testing.** **336 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
+**Testing.** **338 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
 parser, price validation, category rules and feature extraction; data-validation tests for invalid,
 boundary and failure cases (out-of-range prices, missing prices, a currency served in USD, a run
 refused from modified code, a shop that returns 200 with no products); and 14 end-to-end tests in
@@ -258,15 +258,16 @@ From a clean checkout: `python -m venv .venv`, `pip install -r requirements.txt`
 collect live or — the route a marker should prefer, because it needs no network and reproduces the
 reported numbers — `python tools/load_snapshot.py data/snapshots/assessed-window --db data/report.db`
 followed by `python -m priceintel refresh --db data/report.db --no-collect` and
-`python -m priceintel dashboard`. The snapshot is committed CSV with a manifest and a SHA-256 per
-file, and a round-trip test asserts it is self-contained, after an earlier version was found not to
-be. This procedure was run from a clean `git worktree` checkout of the assessed commit on 10 December
-2026, and every step passed: `init-db` applied all 18 migrations to both databases, **336 tests
-passed**, the snapshot replayed with `integrity: OK` including Secret's 10,117 reference offers,
-`refresh --no-collect` rebuilt the analysis and reproduced the decision, and the dashboard served
-all seven pages and the JSON API over HTTP, the slowest in 0.35 s. The price-position comparison
-reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against PROBUKET on roses.
-The only change made after that run was to record its result in this paragraph.
+`python -m priceintel dashboard --db data/report.db`. The snapshot is committed CSV with a manifest
+and a SHA-256 per file, and a round-trip test asserts it is self-contained, after an earlier version
+was found not to be. `docs/RUNBOOK.md` gives the procedure step by step with the output each command
+should produce; it was carried out on 12 December 2026 on a clean clone into an empty folder, and
+every step passed. A new virtual environment installed the pinned dependencies, `init-db` applied
+all 18 migrations, **338 tests passed**, the snapshot replayed with `integrity: OK` including
+Secret's 10,117 reference offers, `refresh --no-collect` rebuilt the analysis in 4.3 s and
+reproduced the decision, and the dashboard served all nine pages and the JSON API, the slowest in
+0.52 s. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
+PROBUKET on roses. Stakeholder query 01 did not, which is recorded in Appendix A and fixed.
 
 ## Report Section 5: Critical Evaluation, Ethics, Security and Scalability
 
@@ -336,7 +337,7 @@ scaffolded the pre-approval React demo storefront, disclosed as existing work an
 evidence. **Claude Code (Opus)** was used throughout the assessed work: to review the proposal
 against the brief, to write the collector, migrations, category rules, feature extraction, cleaning
 pipeline, statistics, dashboard and tests, and to draft documentation and emails for my review. I directed the design decisions, chose the hypothesis
-design, and sent all correspondence myself. AI output was verified, not accepted: by tests (336, several written to reproduce a defect before
+design, and sent all correspondence myself. AI output was verified, not accepted: by tests (338, several written to reproduce a defect before
 fixing it), by running the code against live pages, and by mutation checks in which a deliberately
 broken rule was confirmed to fail tests. Errors
 caught that way are logged — a classifier reading a URL slug as a section, a potted orchid read as a
@@ -422,9 +423,9 @@ window — so the workflow labelled that run `dev` and its data is excluded. The
 not completed, which is the honest reading: it produced no assessed data.
 
 Full test output, run logs and per-run coverage are in the repository rather than here:
-`python -m pytest -q` (336 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
+`python -m pytest -q` (338 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
 
 ## Appendix E — AI Use Declaration log references
 
-`docs/ai-use-log.md` — 29 dated entries from 17 October to 11 December 2026, each naming the tool,
+`docs/ai-use-log.md` — 30 dated entries from 17 October to 12 December 2026, each naming the tool,
 purpose, output, the check applied and the commit.

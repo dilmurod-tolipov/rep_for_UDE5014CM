@@ -9,6 +9,7 @@ import pytest
 
 from priceintel import config
 from priceintel.analysis.categories import classify_listings, load_rules
+from priceintel.analysis.features import build_features
 from priceintel.queries import QueryError, available, format_table, question_of, run
 from priceintel.reference.offers import import_offers
 from tests.conftest import TS, add_fetch, add_run, shop_id
@@ -28,7 +29,7 @@ def params(**over):
 
 
 def add_product(conn, run_id, fetch_id, title, price, *, shop="uzflora", slug, old=None,
-                observed_at=TS, site_category="bukety"):
+                observed_at=TS, site_category="bukety", is_from=0):
     host = {"uzflora": "uzflora.com", "probuket": "pro-buket.uz"}[shop]
     listing_id = conn.execute(
         "INSERT INTO listings (shop_id, url, first_seen_run_id, first_seen_at, last_seen_at,"
@@ -39,8 +40,9 @@ def add_product(conn, run_id, fetch_id, title, price, *, shop="uzflora", slug, o
          site_category)).fetchone()[0]
     conn.execute(
         "INSERT INTO price_observations (listing_id, run_id, fetch_id, observed_at, source_type,"
-        " title, price_uzs, old_price_uzs) VALUES (?, ?, ?, ?, 'scrape', ?, ?, ?)",
-        (listing_id, run_id, fetch_id, observed_at, title, price, old))
+        " title, price_uzs, old_price_uzs, is_from_price)"
+        " VALUES (?, ?, ?, ?, 'scrape', ?, ?, ?, ?)",
+        (listing_id, run_id, fetch_id, observed_at, title, price, old, is_from))
     return listing_id
 
 
@@ -68,6 +70,9 @@ def market(market_db, tmp_path):
     import_offers(market_db, csv_path, exported_at="2026-11-21", consent_note="synthetic test data",
                   purpose="test", rules=rules)
     classify_listings(market_db, rules)
+    # The queries read v_comparable_listings, which needs the price-unit features, so the fixture
+    # runs the same two steps the pipeline does. Without this the comparable set is empty.
+    build_features(market_db, rules)
     return market_db
 
 
@@ -145,3 +150,68 @@ def test_the_secret_side_is_held_to_the_window(market):
                     params(window_start="2026-10-01", window_end="2026-10-31"))
     assert all(r[columns.index("secret_offers")] == 0 for r in narrow), (
         "an offer published outside the window cannot count towards the comparison")
+
+
+def test_the_queries_count_only_products_the_comparison_can_use(market, tmp_path):
+    """A single-stem rose must not enter the rose-bouquet median, in SQL as well as in Python.
+
+    This reproduces a real defect. Query 01 joined `listing_categories`, so it counted every
+    classified listing: on the assessed data it reported 670 rose products at a median of
+    275,000 UZS and Secret +783.6%, where the analysis uses the 465 comparable ones at 475,000
+    and reports +411.6%. The dashboard's Price position page runs this query, so it contradicted
+    its own Analysis page. Both queries now read `v_comparable_listings`.
+    """
+    run_id = add_run(market, purpose="test")
+    fetch = add_fetch(market, run_id)
+    # Three rose bundles: median 700,000. These are the comparable products.
+    for i, price in enumerate((600_000, 700_000, 800_000), start=1):
+        add_product(market, run_id, fetch, f"Букет из 25 роз {i}", price, slug=f"rb{i}",
+                    site_category="rozy")
+    # Three single stems in the same category, an order of magnitude cheaper. Comparable: no.
+    for i, price in enumerate((20_000, 25_000, 30_000), start=1):
+        add_product(market, run_id, fetch, f"Роза красная {i}", price, slug=f"rs{i}",
+                    site_category="rozy")
+    rules = load_rules(config.CATEGORY_RULES_FILE)
+    classify_listings(market, rules)
+    build_features(market, rules)
+
+    # Secret needs rose offers of its own, or query 01's inner join drops the category.
+    csv_path = tmp_path / "secret_roses.csv"
+    lines = ["published_at,post_url,price_uzs,title"]
+    for i, price in enumerate((900_000, 1_000_000, 1_100_000), start=1):
+        lines.append(f"2026-11-1{i}T09:00:00,https://t.me/secret_flowersuz/95{i},{price},"
+                     f"Букет из 25 роз Secret {i}")
+    csv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    import_offers(market, csv_path, exported_at="2026-11-21", consent_note="synthetic test data",
+                  purpose="test", rules=rules)
+
+    columns, rows = run(market, QUERIES["01_price_position_by_category"], params())
+    roses = dict(zip(columns, next(r for r in rows if r[0] == "roses_mono")))
+    assert roses["competitor_products"] == 3, "single stems were counted as rose bouquets"
+    assert roses["competitor_median_uzs"] == 700_000, "a stem price moved the bouquet median"
+
+    columns, rows = run(market, QUERIES["02_category_coverage"], params())
+    coverage = dict(zip(columns, next(r for r in rows if r[0] == "roses_mono")))
+    assert coverage["n_products"] == 3
+
+
+def test_coverage_does_not_promise_a_comparison_the_analysis_cannot_make(market):
+    """A product advertised only as "from X" has no firm price, so it can never enter a median.
+
+    Counting it made query 02 answer "comparison can be displayed" for a cell the analysis
+    reported as insufficient_evidence - on the assessed data, 70 listings of which 1 was usable.
+    """
+    run_id = add_run(market, purpose="test")
+    fetch = add_fetch(market, run_id)
+    # Inserted with the flag set: `price_observations` is append-only, so it cannot be set later.
+    for i in range(1, 6):
+        add_product(market, run_id, fetch, f"Букет от-цена {i}", 150_000, slug=f"from{i}",
+                    is_from=1)
+    rules = load_rules(config.CATEGORY_RULES_FILE)
+    classify_listings(market, rules)
+    build_features(market, rules)
+
+    columns, rows = run(market, QUERIES["02_category_coverage"], params())
+    row = dict(zip(columns, next(r for r in rows if r[0] == "bouquets_unspecified")))
+    # The fixture's four firm-priced bouquets, and not the five starting-price-only ones.
+    assert row["n_products"] == 4

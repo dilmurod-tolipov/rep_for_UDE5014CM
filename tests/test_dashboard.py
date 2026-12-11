@@ -11,6 +11,7 @@ import pytest
 
 from priceintel import config
 from priceintel.analysis.categories import classify_listings, load_rules
+from priceintel.analysis.features import build_features
 from priceintel.db import connect
 from priceintel.quality import run_checks
 from priceintel.queries import available
@@ -39,6 +40,9 @@ def db(market_db, tmp_path):
                       " pages_requested = 1, pages_ok = 1, observations_saved = 3 WHERE run_id = ?",
                       (TS, run_id))
     classify_listings(market_db, rules)
+    # The Price position page and the JSON API read v_comparable_listings, which needs the
+    # price-unit features: the fixture runs the same two steps, in the same order, as the pipeline.
+    build_features(market_db, rules)
     run_checks(market_db, purpose="test", rules_version=rules.version)
 
     secret_path = tmp_path / "secret_shop.db"

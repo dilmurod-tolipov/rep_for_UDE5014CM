@@ -10,6 +10,12 @@
 -- SQLite has no median(), so every median here uses the same pattern: number the rows in order with
 -- ROW_NUMBER(), count them with COUNT(*) OVER (), then average the middle one or two rows.
 --
+-- The competitor side comes from v_comparable_listings, not from listing_categories, so it holds
+-- exactly the products the approved comparison uses: per-item and per-bundle only, with
+-- unclassified and out-of-scope products dropped (ADR-008). Counting raw listings instead let
+-- single-stem roses into the rose-bouquet median - 670 products at a median of 275,000 UZS where
+-- the analysis uses 465 at 475,000 - which is the defect `price_unit` exists to prevent.
+--
 -- Parameters: :rules_version, :purpose (dev or assessed), :min_items (10 in the plan),
 --             :window_start, :window_end
 
@@ -36,13 +42,13 @@ observation_ranked AS (
     FROM observation
 ),
 product AS (                            -- repeated observations collapsed to one price per product
-    SELECT r.listing_id, r.operator_group, c.category,
+    SELECT r.listing_id, r.operator_group, v.category,
            AVG(r.regular_price_uzs) AS price_uzs
     FROM observation_ranked r
-    JOIN listing_categories c ON c.listing_id = r.listing_id
-                             AND c.rules_version = :rules_version
+    JOIN v_comparable_listings v ON v.listing_id = r.listing_id
+                                AND v.rules_version = :rules_version
     WHERE r.rn IN ((r.n + 1) / 2, (r.n + 2) / 2)
-    GROUP BY r.listing_id, r.operator_group, c.category
+    GROUP BY r.listing_id, r.operator_group, v.category
 ),
 product_ranked AS (
     SELECT category, operator_group, price_uzs,
