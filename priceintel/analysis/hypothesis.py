@@ -8,11 +8,12 @@ group's prices are systematically higher or lower. This is the question behind "
 warrant further investigation": a category where competitors agree closely is a thin market to argue
 about, and one where they diverge is where a price position actually matters.
 
-**Q2 - the approved hypothesis, pending Secret's export.** *Is Secret's median advertised price equal
-to a competitor group's median in the same category?* H0: the percentage difference is zero. It is
-tested by permutation once Secret's channel export is imported (ADR-007, ADR-010); until then it
-is recorded as
-insufficient evidence rather than left out, so the report shows the state of the evidence.
+**Q2 - the approved hypothesis.** *Is Secret's median advertised price equal to a competitor
+group's median in the same category?* H0: the percentage difference is zero. It is tested by
+permutation on the offers imported from Secret's channel export (ADR-007, ADR-010), filtered to the
+same window as the competitor prices. A category where either side has fewer than ``MIN_PER_GROUP``
+items is recorded as insufficient evidence rather than left out, so the report shows the state of
+the evidence instead of a number resting on a handful of posts.
 
 **Why these methods.**
 
@@ -207,8 +208,7 @@ def secret_versus_group(secret: list[float], competitor: list[float], category: 
             question, f"{category}: SECRET vs {group}", "permutation_median_difference",
             None, None, None, None, None, None, None, 2, len(secret) + len(competitor),
             f"needs {min_items} items on each side; Secret={len(secret)}, {group}={len(competitor)}",
-            "insufficient evidence: Secret's offers are imported from the channel export after the "
-            "collection window closes (ADR-007)")
+            f"insufficient evidence: fewer than {min_items} items on one side of this comparison")
     a, b = np.array(secret, dtype=float), np.array(competitor, dtype=float)
     difference, p_value = permutation_median_difference(a, b, permutations=permutations)
     pct = 100.0 * (float(np.median(a)) / float(np.median(b)) - 1.0)

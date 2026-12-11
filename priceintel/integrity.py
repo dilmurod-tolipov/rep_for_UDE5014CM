@@ -27,8 +27,10 @@ What is checked, and why each one matters:
    databases, so the check is by title - which is how a mistaken import would show, since an
    importer copies the title verbatim.
 
-Checks for `analysis.product_matches` are added here when that table arrives; the function signature
-is the place the pipeline already calls.
+There is deliberately no check for a `product_matches` table: the approved analysis plan (v2.0)
+compares category medians, so no per-product matching table is built, and the Module Leader confirmed
+that omission on 26 November 2026 (ADR-009). If such a table is ever added, this is the function the
+pipeline, the dashboard and the tests already call, so a check belongs here.
 """
 import sqlite3
 

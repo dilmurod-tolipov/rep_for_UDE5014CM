@@ -196,8 +196,8 @@ def cmd_analyse(args) -> int:
     print(f"\nprice-position comparison: {len(displayed)} displayed of {len(results)}"
           f" (bootstrap B={args.replicates:,})")
     if not displayed:
-        print("  every comparison is insufficient evidence: Secret's offers arrive with the channel"
-              " export after the window closes (ADR-007)")
+        print("  every comparison is insufficient evidence: no category has the required number"
+              " of items on both sides (run `import-reference` if the export is not loaded)")
 
     model_results = models.evaluate(conn, run_id)
     models.store(conn, run_id, model_results)
