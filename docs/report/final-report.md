@@ -251,7 +251,7 @@ because it needs no network and reproduces the reported numbers — load the com
 run `refresh --no-collect` and `dashboard` against it. The snapshot is committed CSV with a manifest
 and a SHA-256 per file, and a round-trip test asserts it is self-contained, after an earlier version
 was found not to be. `docs/RUNBOOK.md` gives every command verbatim with the output it should
-produce. It was carried out three times on 12 December 2026 on clean clones into empty
+produce. It was carried out four times on 12 December 2026 on clean clones into empty
 folders, the last on the commit named on the cover page, and every step passed: dependencies
 installed, 18 migrations applied, `check-integrity` OK, **341 tests passed**, the snapshot replayed
 with `integrity: OK` including Secret's 10,117 reference offers, `refresh --no-collect` reproduced the decision in 4.3 s, and the dashboard served all nine
