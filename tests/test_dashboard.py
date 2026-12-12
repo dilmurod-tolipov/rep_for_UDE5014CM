@@ -175,3 +175,18 @@ def test_the_server_starts_and_answers_a_request(tmp_path, market_db):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_the_startup_banner_names_every_page_the_dashboard_serves():
+    """The banner a marker reads must not omit a page.
+
+    It used to be typed out by hand and had gone stale: /decision, /analysis and /models - the
+    pages carrying the project's answer - were served but never mentioned when the server started.
+    """
+    from priceintel.web.app import startup_lines
+    from priceintel.web.views import PAGES
+
+    printed = "\n".join(startup_lines("http://127.0.0.1:8000/", "data/market_intel.db"))
+    for href, _label in PAGES:
+        assert href in printed, f"{href} is served but missing from the startup banner"
+    assert "/decision" in printed

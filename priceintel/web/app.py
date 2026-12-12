@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from priceintel.web.data import Databases
-from priceintel.web.views import render
+from priceintel.web.views import PAGES, render
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -69,13 +69,26 @@ def make_server(market_path, secret_path=None, host: str = "127.0.0.1", port: in
     return ThreadingHTTPServer((host, port), handler)
 
 
+def startup_lines(shown: str, market_path, secret_path=None) -> list[str]:
+    """What the server prints when it starts.
+
+    The page list is built from ``views.PAGES`` rather than typed out. A hand-written copy went
+    stale and left /decision - the page the whole system exists to show - along with /analysis and
+    /models, served but never mentioned at startup, so a marker following the banner would not have
+    known to open them. ``test_the_startup_banner_names_every_page_the_dashboard_serves`` now fails
+    if a page is ever missing from it again.
+    """
+    return [f"dashboard on {shown}  (market: {market_path}, shop: {secret_path or 'not found'})",
+            "pages: " + "  ".join(href for href, _label in PAGES),
+            "API:   /api/01_price_position_by_category.json  (any query name)",
+            "stop with Ctrl+C"]
+
+
 def serve(market_path, secret_path=None, host: str = "127.0.0.1", port: int = 8000) -> int:
     server = make_server(market_path, secret_path, host, port)
     shown = f"http://{host}:{server.server_address[1]}/"
-    print(f"dashboard on {shown}  (market: {market_path}, shop: {secret_path or 'not found'})")
-    print("pages: /  /price-position  /coverage  /changes  /market  /quality")
-    print("API:   /api/01_price_position_by_category.json  (any query name)")
-    print("stop with Ctrl+C")
+    for line in startup_lines(shown, market_path, secret_path):
+        print(line)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

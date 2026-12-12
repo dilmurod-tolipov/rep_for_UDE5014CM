@@ -233,7 +233,7 @@ front-end build step; routing is a pure function, so most of it is testable with
 server, and before any analysis exists it names the command to run rather than showing a blank
 page.
 
-**Testing.** **338 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
+**Testing.** **339 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
 parser, price validation, category rules and feature extraction; data-validation tests for invalid,
 boundary and failure cases (out-of-range prices, missing prices, a currency served in USD, a run
 refused from modified code, a shop that returns 200 with no products); and 14 end-to-end tests in
@@ -253,7 +253,7 @@ and a SHA-256 per file, and a round-trip test asserts it is self-contained, afte
 was found not to be. `docs/RUNBOOK.md` gives every command verbatim with the output it should
 produce. It was carried out three times on 12 December 2026 on clean clones into empty
 folders, the last on the commit named on the cover page, and every step passed: dependencies
-installed, 18 migrations applied, `check-integrity` OK, **338 tests passed**, the snapshot replayed
+installed, 18 migrations applied, `check-integrity` OK, **339 tests passed**, the snapshot replayed
 with `integrity: OK` including Secret's 10,117 reference offers, `refresh --no-collect` reproduced the decision in 4.3 s, and the dashboard served all nine
 pages and the JSON API. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
 PROBUKET. On the first run stakeholder query 01 disagreed with it, which Appendix A records and
@@ -322,7 +322,7 @@ evidence. **Claude Code (Opus)** was used throughout: to review the proposal aga
 collector, migrations, category rules, feature extraction, cleaning
 pipeline, statistics, dashboard and tests, and to draft documentation and emails for my review. I
 directed the design decisions, chose the hypothesis design, and sent all correspondence myself. AI
-output was verified, not accepted: by tests (338, several written to reproduce a defect before
+output was verified, not accepted: by tests (339, several written to reproduce a defect before
 fixing it), by running the code against live pages, and by mutation checks in which a deliberately
 broken rule was confirmed to fail tests. Errors caught that way are logged — a classifier reading a
 URL slug as a section, an outlier rule that flagged all 19 of one shop's rose bouquets, and a
@@ -407,9 +407,9 @@ window — so the workflow labelled that run `dev` and its data is excluded. The
 not completed, which is the honest reading: it produced no assessed data.
 
 Full test output, run logs and per-run coverage are in the repository rather than here:
-`python -m pytest -q` (338 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
+`python -m pytest -q` (339 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
 
 ## Appendix E — AI Use Declaration log references
 
-`docs/ai-use-log.md` — 32 dated entries from 17 October to 12 December 2026, each naming the tool,
+`docs/ai-use-log.md` — 33 dated entries from 17 October to 12 December 2026, each naming the tool,
 purpose, output, the check applied and the commit.
