@@ -427,5 +427,5 @@ Full test output, run logs and per-run coverage are in the repository rather tha
 
 ## Appendix E — AI Use Declaration log references
 
-`docs/ai-use-log.md` — 30 dated entries from 17 October to 12 December 2026, each naming the tool,
+`docs/ai-use-log.md` — 31 dated entries from 17 October to 12 December 2026, each naming the tool,
 purpose, output, the check applied and the commit.

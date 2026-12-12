@@ -11,7 +11,7 @@ time, and getting one of them wrong caps the report at 10/20.
   repository actually contains, so a typo cannot reach the cover page;
 * **the submission date and time** - passed in.
 
-It writes a print-ready HTML next to the Markdown. Open it and print to PDF (Ctrl+P → Save as PDF,
+It writes a print-ready HTML next to the Markdown. Open it and print to PDF (Ctrl+P, Save as PDF,
 A4, default margins, background graphics on). If `wkhtmltopdf` or Chrome is on PATH the PDF is
 produced directly.
 """
@@ -193,6 +193,14 @@ def to_pdf(html_path: Path) -> bool:
 
 
 def main() -> int:
+    # A Windows console is often cp1252, where printing this script's own help text raised
+    # UnicodeEncodeError. This script is run once, under time pressure, on submission day: it must
+    # not fail because of the console's code page.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--commit", required=True, help="the full 40-character assessed commit hash")
     ap.add_argument("--submitted", required=True, help='e.g. "14 December 2026, 18:00, Asia/Tashkent"')
