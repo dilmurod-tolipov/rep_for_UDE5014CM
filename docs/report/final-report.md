@@ -233,7 +233,7 @@ front-end build step; routing is a pure function, so most of it is testable with
 server, and before any analysis exists it names the command to run rather than showing a blank
 page.
 
-**Testing.** **340 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
+**Testing.** **341 automated tests pass** (`python -m pytest -q`), spanning unit tests of the robots
 parser, price validation, category rules and feature extraction; data-validation tests for invalid,
 boundary and failure cases (out-of-range prices, missing prices, a currency served in USD, a run
 refused from modified code, a shop that returns 200 with no products); and 14 end-to-end tests in
@@ -253,7 +253,7 @@ and a SHA-256 per file, and a round-trip test asserts it is self-contained, afte
 was found not to be. `docs/RUNBOOK.md` gives every command verbatim with the output it should
 produce. It was carried out three times on 12 December 2026 on clean clones into empty
 folders, the last on the commit named on the cover page, and every step passed: dependencies
-installed, 18 migrations applied, `check-integrity` OK, **340 tests passed**, the snapshot replayed
+installed, 18 migrations applied, `check-integrity` OK, **341 tests passed**, the snapshot replayed
 with `integrity: OK` including Secret's 10,117 reference offers, `refresh --no-collect` reproduced the decision in 4.3 s, and the dashboard served all nine
 pages and the JSON API. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
 PROBUKET. On the first run stakeholder query 01 disagreed with it, which Appendix A records and
@@ -302,13 +302,13 @@ Objectives O2-O5 were met: the system collects its own primary data (2,571 produ
 88,583 observations, each traceable to its request, run and commit) and answers all three
 analytical questions. Both models beat the category-median baseline: ridge on absolute error (MAE
 327,697 UZS against 881,400) and the tree on relative error (MdAPE 24.9% against 57.4%). O1 was
-**not** met: 39 of 54 elapsed scheduled runs reached every operator
-group, 72.2% against the approved 95%, including five slots that never started, from `robots.txt`
-timeouts and a site redesign; both were fixed and the last 38 runs are clean, but 15 failed
-slots put the target out of reach: recovery needed 300 slots, more than the window holds. Q2 is answered: Secret prices at the top of this sample, roughly five times LOVEFLOWERS_NET
+**not** met: 39 of 54 elapsed scheduled runs reached every operator group, 72.2% against the
+approved 95%, five of them never starting, from `robots.txt` timeouts and a site redesign. Both
+were fixed and the last 38 runs are clean, but recovery needed 300 slots, more than the window
+holds. Q2 is answered: Secret prices at the top of this sample, roughly five times LOVEFLOWERS_NET
 on roses and three times UZFLORA on bouquets, and not distinguishable from PROBUKET — though its side is one snapshot of 120
-offers against four weeks of competitor prices. The recommendation is to treat the findings as a
-statement about four sampled shops, acted on only as a prompt to inspect a category.
+offers against four weeks of competitor prices. The findings are a statement about four sampled shops, to be acted on only as a prompt to
+inspect a category.
 
 **Development story.** The four checkpoints are git tags, each runnable from a clean checkout: `cp1`
 (`1cd776d`) collection MVP; `cp2` (`35ba260`) reliable collection, quality checks and cleaning; `cp3`
@@ -318,11 +318,12 @@ landing on the wrong commit, documented rather than rewritten out.
 
 **AI Use Declaration.** AI assistance was material and is declared. **Google AI Studio (Gemini)**
 scaffolded the pre-approval React demo storefront, disclosed as existing work and not checkpoint
-evidence. **Claude Code (Opus)** was used throughout: to review the proposal against the brief, to write the
-collector, migrations, category rules, feature extraction, cleaning
-pipeline, statistics, dashboard and tests, and to draft documentation and emails for my review. I
+evidence, preserved at the `baseline-demo` tag and removed from `main` so the assessed branch
+holds only the system marked here. **Claude Code (Opus)** was used throughout: to review the proposal against the brief, to write
+the collector, migrations, category rules, feature extraction, cleaning pipeline, statistics,
+dashboard and tests, and to draft documentation and emails for my review. I
 directed the design decisions, chose the hypothesis design, and sent all correspondence myself. AI
-output was verified, not accepted: by tests (340, several written to reproduce a defect before
+output was verified, not accepted: by tests (341, several written to reproduce a defect before
 fixing it), by running the code against live pages, and by mutation checks in which a deliberately
 broken rule was confirmed to fail tests. Errors caught that way are logged — a classifier reading a
 URL slug as a section, an outlier rule that flagged all 19 of one shop's rose bouquets, and a
@@ -407,9 +408,9 @@ window — so the workflow labelled that run `dev` and its data is excluded. The
 not completed, which is the honest reading: it produced no assessed data.
 
 Full test output, run logs and per-run coverage are in the repository rather than here:
-`python -m pytest -q` (340 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
+`python -m pytest -q` (341 passing), `docs/evidence-register.md`, and the `v_run_coverage` view.
 
 ## Appendix E — AI Use Declaration log references
 
-`docs/ai-use-log.md` — 34 dated entries from 17 October to 12 December 2026, each naming the tool,
+`docs/ai-use-log.md` — 35 dated entries from 17 October to 12 December 2026, each naming the tool,
 purpose, output, the check applied and the commit.

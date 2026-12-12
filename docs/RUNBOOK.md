@@ -24,8 +24,13 @@ no database server.
 5. python -m pytest -q
 6. python tools\load_snapshot.py data\snapshots\assessed-window --db data\replay.db
 7. python -m priceintel refresh --db data\replay.db --no-collect
+7b. python -m priceintel analyse --db data\replay.db --purpose assessed --replicates 5000
 8. python -m priceintel dashboard --db data\replay.db        then open http://127.0.0.1:8000
 ```
+
+Step 7b takes about three minutes and is optional: it writes the permutation tests and the nine
+robustness checks, which `refresh` does not run, and which two sections of the dashboard's
+Analysis page show.
 
 Steps 6 and 7 are what "reproduce the analysis from its saved data" means: no
 website is contacted, and the figures in the report come out of step 7.
@@ -151,6 +156,21 @@ collected now is labelled `dev` and is correctly excluded from every assessed
 figure — it cannot corrupt the results, but it contacts live websites for no
 reason. Use `--no-collect` unless you specifically want to watch the collector
 work, in which case see the last section.
+
+### 7b. The full analysis - about 3 minutes (optional, but needed for two sections of the dashboard)
+
+`refresh` stops once the comparison is stored. The permutation tests and the nine robustness
+checks are written by `analyse`, so run it too if you want the Analysis page complete:
+
+```
+python -m priceintel analyse --db data\replay.db --purpose assessed --replicates 5000
+```
+
+It prints the five hypothesis tests, the comparison, the three model scores and then the nine
+robustness checks, ending with `drop_probuket ... 0 of 0 categories still differ` - the result the
+report calls its most important limitation. Without this step the dashboard's Analysis page shows
+"none recorded" under *Pairwise comparisons* and a single row under *Robustness checks*, and the
+page says which command fills them.
 
 ### 8. The numbers the report quotes
 

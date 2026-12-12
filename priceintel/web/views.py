@@ -658,7 +658,13 @@ def page_analysis(db: Databases, sel: Selection) -> Response:
 
     def test_table(rows, caption):
         if not rows:
-            return f'<p class="note">{escape(caption)}: none recorded.</p>'
+            # "none recorded" was all this said, which reads as "the test found nothing" when the
+            # real cause is almost always that `refresh` was run and `analyse` was not: refresh
+            # stops at the comparison, so the permutation tests and the robustness variants are
+            # never written. Say which command fills the section.
+            return (f'<p class="note">{escape(caption)}: none recorded. These are written by '
+                    f'<code>python -m priceintel analyse</code>, which <code>refresh</code> does '
+                    f'not run - refresh stops once the comparison is stored.</p>')
         columns = ["scope", "statistic", "p_value", "p_adjusted", "effect_name", "effect_size",
                    "n_observations"]
         values = [(r["scope"],
