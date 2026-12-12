@@ -338,7 +338,7 @@ def page_overview(db: Databases, sel: Selection) -> Response:
                              ("price observations", h["observations"]),
                              ("collection runs", h["runs"]),
                              ("operator groups", h["groups"]),
-                             ("Secret reference offers", h["secret_offers"]),
+                             ("Secret offers inside the window", h["secret_offers"]),
                              ("records quarantined", h["quarantined"])))
     labels, series = daily_collection(db.market, sel)
     cats, medians = median_price_by_group(db.market, sel)
@@ -354,7 +354,10 @@ def page_overview(db: Databases, sel: Selection) -> Response:
             f'<div class="cards">{cards}</div>'
             f'<p class="note">Newest observation: {escape(str(h["newest"] or "none yet"))}. '
             f'Showing <strong>{escape(sel.purpose)}</strong> data under category rules '
-            f'<strong>{escape(sel.rules_version)}</strong>.</p>'
+            f'<strong>{escape(sel.rules_version)}</strong>. Secret\'s export holds '
+            f'{h["secret_offers_all"]:,} distinct offers over four years of its channel; the '
+            f'{h["secret_offers"]:,} published inside the approved window are the only ones any '
+            f'comparison uses, so both sides cover the same four weeks.</p>'
             # Two charts, not one: observations and a percentage share no axis, and drawing them
             # together would flatten the success rate against a much larger count.
             f'<div class="panel">{charts.line_chart(labels, {"observations saved": series["observations saved"]}, title="Observations saved per day", value_label="observations")}</div>'

@@ -190,3 +190,32 @@ def test_the_startup_banner_names_every_page_the_dashboard_serves():
     for href, _label in PAGES:
         assert href in printed, f"{href} is served but missing from the startup banner"
     assert "/decision" in printed
+
+
+def test_the_overview_counts_secret_offers_inside_the_window_only(market_db):
+    """Secret's tile must cover the same four weeks as the competitor tiles beside it.
+
+    The export holds four years of the channel. Counting all of it put 4,044 next to competitor
+    figures that are window-bounded, inviting exactly the comparison ADR-007 forbids - and the
+    same mistake the price comparison itself carried until 7 December.
+    """
+    from priceintel import config
+    from priceintel.web.data import Selection, headline
+
+    market_db.execute(
+        "INSERT INTO reference_imports (source_kind, file_name, file_sha256, exported_at,"
+        " imported_at, purpose, rows_read, rows_stored, rows_skipped, consent_note)"
+        " VALUES ('telegram_export', 't.json', ?, '2026-12-07', '2026-12-07T00:00:00Z',"
+        " 'assessed', 2, 2, 0, 'test')", ("a" * 64,))
+    import_id = market_db.execute("SELECT MAX(import_id) FROM reference_imports").fetchone()[0]
+    published_at = ("2026-01-05T09:00:00Z", config.APPROVED_WINDOW_START + "T09:00:00Z")
+    for n, published in enumerate(published_at):
+        market_db.execute(
+            "INSERT INTO reference_offers (import_id, post_id, post_url, published_at, title,"
+            " price_uzs, offer_group_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (import_id, n + 1, f"https://t.me/secret_flowersuz/{n + 1}", published, f"Букет {n}",
+             500_000 + n, n + 1))
+
+    counts = headline(market_db, Selection(purpose="assessed", rules_version="1.2.2"))
+    assert counts["secret_offers"] == 1, "the pre-window offer leaked into the windowed tile"
+    assert counts["secret_offers_all"] == 2

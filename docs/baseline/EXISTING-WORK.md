@@ -34,6 +34,21 @@ not call the Gemini API and needs no API key.
 <!-- CONFIRM: student must confirm this statement is true before Checkpoint 1 -->
 No. The demo has not been submitted for assessment in this or any other module.
 
+## Where the files are
+
+`storefront/` is **not in the working tree on `main`.** It was removed on 12 December so the
+assessed branch holds only the system this coursework is marked on; nothing in it had changed
+since `baseline-demo` (`git diff baseline-demo HEAD -- storefront/` was empty when it was
+removed). It is preserved in full, unmodified, at the tag:
+
+```
+git show baseline-demo --stat          # what the baseline contains
+git checkout baseline-demo -- storefront/   # restore it for inspection
+```
+
+Its per-file SHA-256 list is in [`storefront-sha256-manifest.txt`](storefront-sha256-manifest.txt),
+so the restored files can be checked against what was declared.
+
 ## Reused components
 
 Everything in `storefront/` at `baseline-demo` is reused, specifically:
@@ -49,6 +64,6 @@ Everything in `storefront/` at `baseline-demo` is reused, specifically:
 ## What counts as new work
 
 Only changes made **after** `baseline-demo` count: the market-intelligence collector,
-both SQLite databases, the pipeline, analysis, tests, dashboard/API, and any diff to
-`storefront/` (for example replacing `localStorage` with calls to the `secret_shop`
-API). Run `git diff baseline-demo -- storefront/` to see exactly what changed.
+both SQLite databases, the pipeline, analysis, tests, dashboard and API. The demo was never
+changed - `git diff baseline-demo HEAD -- storefront/` was empty at the point the folder was
+removed from `main`, so no part of the assessed work is a diff to it.

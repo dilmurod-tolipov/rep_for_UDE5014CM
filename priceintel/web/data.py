@@ -90,7 +90,15 @@ def headline(conn, selection: Selection) -> dict:
         "runs": one("SELECT COUNT(*) FROM scrape_runs WHERE purpose = ?", (selection.purpose,)),
         "groups": one("""SELECT COUNT(DISTINCT s.operator_group) FROM shops s
                          WHERE s.is_active = 1 AND s.is_own_shop = 0"""),
-        "secret_offers": one("SELECT COUNT(*) FROM v_reference_distinct_offers"),
+        # Held to the approved window, like every competitor figure beside it. The export covers
+        # four years of the channel, so the unbounded count is 4,044 - a number that invites the
+        # reader to compare four years of Secret against four weeks of everyone else. That
+        # mismatch is the same defect the comparison itself carried until 7 December (ADR-007).
+        "secret_offers": one("""SELECT COUNT(*) FROM v_reference_distinct_offers
+                                WHERE SUBSTR(first_published_at, 1, 10)
+                                      BETWEEN ? AND ?""",
+                             (config.APPROVED_WINDOW_START, config.APPROVED_WINDOW_END)),
+        "secret_offers_all": one("SELECT COUNT(*) FROM v_reference_distinct_offers"),
         "quarantined": one("""SELECT COUNT(*) FROM rejected_records rr
                               JOIN scrape_runs r ON r.run_id = rr.run_id WHERE r.purpose = ?""",
                            (selection.purpose,)),
