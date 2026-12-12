@@ -43,60 +43,125 @@ PAGES = (("/", "Overview"), ("/decision", "What to look at"), ("/price-position"
 
 STYLE = """
 :root {
-  --bg: #fbfaf8; --panel: #ffffff; --ink: #1c1b19; --muted: #6b6762; --line: #e6e1db;
-  --c1: #7d4f9c; --c2: #3f7f8f; --c3: #b07a3c; --c4: #8c6f5e; --c5: #5a7a4f;
-  --up: #a33f5b; --down: #3f7f8f; --pass: #3f7f5b; --warn: #b07a3c; --fail: #a33f5b;
+  --bg: #f7f5f2; --panel: #ffffff; --ink: #16151a; --muted: #6b6762; --line: #e4ded6;
+  --soft: #f0ece6; --accent: #7d4f9c;
+  --c1: #7d4f9c; --c2: #2f7383; --c3: #a86f2e; --c4: #8c6f5e; --c5: #4d6f43;
+  --up: #a33f5b; --down: #2f7383; --pass: #2f7050; --warn: #a86f2e; --fail: #a33f5b;
+  --maxw: 1480px;
+  --shadow: 0 1px 2px rgba(20,16,10,.05), 0 6px 20px rgba(20,16,10,.045);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #17161a; --panel: #1f1e23; --ink: #ece9e4; --muted: #a09a93; --line: #322f36;
+    --bg: #131318; --panel: #1c1b21; --ink: #eeebe6; --muted: #a39d95; --line: #322f38;
+    --soft: #24232b; --accent: #b48ad0;
     --c1: #b48ad0; --c2: #74b4c2; --c3: #d6a765; --c4: #bfa08c; --c5: #93b885;
     --up: #e0859a; --down: #74b4c2; --pass: #7fc49a; --warn: #d6a765; --fail: #e0859a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.25);
   }
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink);
-       font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
-header { border-bottom: 1px solid var(--line); background: var(--panel); }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-h1 { font-size: 19px; margin: 14px 0 4px; }
-h2 { font-size: 16px; margin: 26px 0 8px; }
-nav a { display: inline-block; padding: 8px 12px 10px; color: var(--muted);
-        text-decoration: none; border-bottom: 2px solid transparent; }
-nav a.on, nav a:hover { color: var(--ink); border-bottom-color: var(--c1); }
-.sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-form.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
-                background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-                padding: 12px; margin: 16px 0; }
-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
-select, input[type=number] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
-                             background: var(--bg); color: var(--ink); font: inherit; }
-button { padding: 7px 14px; border: 0; border-radius: 6px; background: var(--c1); color: #fff;
-         font: inherit; cursor: pointer; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-.card .n { font-size: 24px; font-weight: 600; }
-.card .k { font-size: 12px; color: var(--muted); }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-         padding: 14px; margin: 12px 0; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line);
+       font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+       font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+/* ---- header and tabs ---------------------------------------------------- */
+header { background: var(--panel); border-bottom: 1px solid var(--line);
+         position: sticky; top: 0; z-index: 5; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+         padding: 18px 0 4px; }
+h1 { font-size: 21px; font-weight: 650; letter-spacing: -.015em; margin: 0; }
+.brand .where { color: var(--muted); font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
+nav a { display: inline-block; padding: 9px 14px; color: var(--muted); text-decoration: none;
+        font-size: 14.5px; border-radius: 8px 8px 0 0; border-bottom: 3px solid transparent; }
+nav a:hover { color: var(--ink); background: var(--soft); }
+nav a.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent);
+           background: var(--soft); }
+
+/* ---- page furniture ----------------------------------------------------- */
+main { padding-bottom: 40px; }
+h2 { font-size: 22px; font-weight: 650; letter-spacing: -.015em; margin: 30px 0 4px; }
+h3 { font-size: 15px; font-weight: 650; margin: 0 0 8px; letter-spacing: .01em; }
+.sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+.explain { background: var(--soft); border: 1px solid var(--line);
+           border-left: 4px solid var(--accent); border-radius: 10px;
+           padding: 16px 20px; margin: 0 0 20px; font-size: 14.5px; max-width: 1100px; }
+.explain h3 { color: var(--accent); text-transform: uppercase; font-size: 12px;
+              letter-spacing: .08em; }
+.explain ul { margin: 0; padding-left: 20px; }
+.explain li { margin: 5px 0; }
+.explain li strong, .explain p strong { font-weight: 650; }
+.explain p { margin: 6px 0; }
+.lede { font-size: 16.5px; line-height: 1.55; margin: 0 0 10px; }
+.headline { background: var(--panel); border: 1px solid var(--line);
+            border-top: 4px solid var(--accent); border-radius: 14px;
+            padding: 24px 28px; margin: 18px 0; box-shadow: var(--shadow); }
+.headline .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+                    color: var(--muted); margin: 0 0 8px; }
+.headline .answer { font-size: 30px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2;
+                    margin: 0 0 12px; }
+.headline .answer em { font-style: normal; color: var(--accent); }
+.headline p { margin: 0; font-size: 15.5px; max-width: 95ch; color: var(--ink); }
+.headline .why { color: var(--muted); margin-top: 10px; }
+
+/* ---- controls ----------------------------------------------------------- */
+form.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
+                background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+                padding: 14px 18px; margin: 0 0 20px; box-shadow: var(--shadow); }
+label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px;
+        text-transform: uppercase; letter-spacing: .06em; }
+select, input[type=number] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+                             background: var(--bg); color: var(--ink); font: inherit;
+                             font-size: 15px; }
+button { padding: 9px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+         font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.08); }
+
+/* ---- cards -------------------------------------------------------------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+         margin-bottom: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow); }
+.card .n { font-size: 30px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.card .k { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ---- panels, tables, charts --------------------------------------------- */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+         padding: 20px 22px; margin: 16px 0; overflow-x: auto; box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line);
          white-space: nowrap; }
-th { color: var(--muted); font-weight: 600; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase;
+     letter-spacing: .06em; border-bottom: 2px solid var(--line); }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+tbody tr:hover { background: var(--soft); }
+tbody tr:last-child td { border-bottom: 0; }
 td.num, th.num { text-align: right; }
-.chart { width: 100%; height: auto; }
-.chart-title { font-size: 13px; fill: var(--ink); font-weight: 600; }
-.tick { font-size: 11px; fill: var(--muted); }
-.axis-label { font-size: 11px; fill: var(--muted); }
+td strong { font-weight: 650; }
+.chart { width: 100%; height: auto; display: block; }
+.chart-title { font-size: 14px; fill: var(--ink); font-weight: 650; }
+.tick { font-size: 12px; fill: var(--muted); }
+.axis-label { font-size: 12px; fill: var(--muted); }
 .axis { stroke: var(--line); stroke-width: 1; }
 .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
-.muted-text { font-size: 13px; fill: var(--muted); }
-.pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; color: #fff; }
+.muted-text { font-size: 14px; fill: var(--muted); }
+
+/* ---- status, notes, footer ---------------------------------------------- */
+.pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #fff;
+        display: inline-block; white-space: nowrap; }
 .pass { background: var(--pass); } .warn { background: var(--warn); } .fail { background: var(--fail); }
-.note { color: var(--muted); font-size: 13px; }
+.note { color: var(--muted); font-size: 14px; }
 .error { border-left: 3px solid var(--fail); padding-left: 12px; }
-footer { color: var(--muted); font-size: 12px; margin: 30px 0 40px; }
-@media (max-width: 620px) { nav a { padding: 8px 8px 10px; } .card .n { font-size: 20px; } }
+footer { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 36px 0 44px;
+         padding-top: 18px; border-top: 1px solid var(--line); max-width: 1100px; }
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  nav a { padding: 8px 10px; font-size: 14px; }
+  .card .n { font-size: 24px; }
+  .panel { padding: 16px; }
+}
 """
 
 
@@ -227,16 +292,32 @@ def _spread(values: list[float]) -> str:
     return f'<p class="note">UZS: {cells}</p>'
 
 
-def _page(path: str, title: str, subtitle: str, body: str, *, status: int = 200) -> Response:
+def _explain(*points: str, heading: str = "How to read this page") -> str:
+    """The short plain-English note at the top of a page.
+
+    A reader who has not built the system cannot be expected to know what a category median is, or
+    why a cell says "insufficient evidence". Each page therefore states, in ordinary words, what
+    question it answers, how to read its numbers, and the one thing it does not prove. The text is
+    written here rather than in a template so it sits beside the code that produces the figures.
+    """
+    items = "".join(f"<li>{point}</li>" for point in points)
+    return f'<div class="explain"><h3>{escape(heading)}</h3><ul>{items}</ul></div>'
+
+
+def _page(path: str, title: str, subtitle: str, body: str, *, status: int = 200,
+          explain: str = "") -> Response:
     nav = "".join(f'<a href="{escape(href)}"{" class=\"on\"" if href == path else ""}>'
                   f'{escape(label)}</a>' for href, label in PAGES)
     html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{escape(title)} - Secret price intelligence</title>'
             f'<style>{STYLE}</style></head><body>'
-            f'<header><div class="wrap"><h1>Competitive price intelligence - Secret, Tashkent</h1>'
+            f'<header><div class="wrap">'
+            f'<div class="brand"><h1>Competitive price intelligence</h1>'
+            f'<span class="where">Secret, a flower shop in Tashkent &middot; '
+            f'four competitor operator groups &middot; 9 November - 6 December 2026</span></div>'
             f'<nav>{nav}</nav></div></header><main class="wrap">'
-            f'<h2>{escape(title)}</h2><p class="sub">{subtitle}</p>{body}'
+            f'<h2>{escape(title)}</h2><p class="sub">{subtitle}</p>{explain}{body}'
             f'<footer>Data collected by this project\'s own scrapers. Secret\'s own offers are '
             f'reference data, imported from an export of its public channel, and are never used in '
             f'any model. '
@@ -294,7 +375,18 @@ def page_overview(db: Databases, sel: Selection) -> Response:
                '<p class="error">' + "<br>".join(escape(p) for p in problems) + '</p>')
             + '</div>')
     return _page("/", "Overview", "Is the system collecting, and what does the market look like?",
-                 body)
+                 body,
+                 explain=_explain(
+                     "The six figures below count what this system gathered itself from four "
+                     "competitors' public catalogues. Every one of them can be traced back to the "
+                     "web request, the collection run and the version of the code that produced it.",
+                     "<strong>Observations are not products.</strong> One bouquet seen twice a day "
+                     "for four weeks is one product and about 56 observations.",
+                     "The two line charts show the health of collection, not prices: how much was "
+                     "saved each day, and what share of the pages asked for were actually fetched "
+                     "and read. A line that drops to the floor means a shop went quiet.",
+                     "Secret's own offers are counted separately and never enter a model. They are "
+                     "reference data from one export of the shop's public channel."))
 
 
 def page_price_position(db: Databases, sel: Selection) -> Response:
@@ -316,7 +408,18 @@ def page_price_position(db: Databases, sel: Selection) -> Response:
             f'bouquets are over- or under-priced.</p>')
     return _page("/price-position", "Price position",
                  "100 × (Secret median ÷ competitor median − 1), per category and operator group",
-                 body)
+                 body,
+                 explain=_explain(
+                     "One row per category and competitor: how far Secret's typical advertised "
+                     "price sits above or below that shop's, as a percentage.",
+                     "<strong>Positive means Secret advertises higher.</strong> +100% is twice the "
+                     "price; +400% is five times it.",
+                     "A bar is drawn only where both sides have enough comparable products. "
+                     "Anything thinner is marked <em>insufficient evidence</em> and left without a "
+                     "number, rather than guessed at.",
+                     "This compares what the two shops <em>advertise</em>, not like-for-like "
+                     "bouquets. A larger or more elaborate bouquet shows up here as a higher "
+                     "price, so a gap is a reason to look, not proof of overpricing."))
 
 
 def page_coverage(db: Databases, sel: Selection) -> Response:
@@ -334,7 +437,16 @@ def page_coverage(db: Databases, sel: Selection) -> Response:
             f'axis is linear and the data is not trimmed, so a single-stem listing priced beside '
             f'whole bouquets is visible as the long tail it is rather than hidden by a log scale.</p>')
     return _page("/coverage", "Coverage",
-                 "What is there enough evidence to compare, and how are prices spread?", body)
+                 "What is there enough evidence to compare, and how are prices spread?", body,
+                 explain=_explain(
+                     "Which comparisons the data can actually support: how many usable products "
+                     "each shop has in each category, and whether that clears the minimum.",
+                     "The histogram shows how individual product prices are spread. Most products "
+                     "are inexpensive and a few cost millions, which is why every figure in this "
+                     "dashboard uses the <strong>median</strong> - the middle price - rather than "
+                     "the average, which one costly bouquet would drag upwards.",
+                     "Products advertising only a \"from\" price are left out, because a starting "
+                     "price is not a price. On this data that removes more than half of them."))
 
 
 def page_changes(db: Databases, sel: Selection) -> Response:
@@ -344,10 +456,19 @@ def page_changes(db: Databases, sel: Selection) -> Response:
         [float(r[columns.index("change_pct")]) for r in rows[:12]],
         title="Largest price moves", value_label="% change", diverging=True)
     body = (f'{_controls("/changes", db, sel, with_limit=True)}'
-            f'<p class="note">{escape(question)} Each row compares a listing\'s newest price with '
-            f'the previous observation of the same listing, so nothing here is a new product.</p>'
+            f'<p class="note">{escape(question)} Each row is one listing\'s latest price change: '
+            f'the observation where its price differed from the observation before it, so nothing '
+            f'here is a new product.</p>'
             f'<div class="panel">{chart}</div>{_table(columns, rows)}')
-    return _page("/changes", "Price changes", "What moved, and by how much?", body)
+    return _page("/changes", "Price changes", "What moved, and by how much?", body,
+                 explain=_explain(
+                     "Each listing's most recent price change: what it cost, what it costs now, "
+                     "and when it moved. Negative is a price cut.",
+                     "Nothing here is a new product: a listing has to have been seen twice, at two "
+                     "different prices, to appear. A price that moved and then held steady still "
+                     "counts - the move is reported with the date it happened.",
+                     "A short promotion and a permanent repricing look identical from outside, so "
+                     "treat a large move as something to check rather than a strategy change."))
 
 
 def page_market(db: Databases, sel: Selection) -> Response:
@@ -361,7 +482,15 @@ def page_market(db: Databases, sel: Selection) -> Response:
             f'used. Conditional promotions and delivery terms are recorded as flags, not folded into '
             f'a price.</p>'
             f'<div class="panel">{chart}</div>{_table(columns, rows)}')
-    return _page("/market", "Market and discounts", "Who is discounting, and how deeply?", body)
+    return _page("/market", "Market and discounts", "Who is discounting, and how deeply?", body,
+                 explain=_explain(
+                     "Which shops advertise sale prices, on what share of their products, and how "
+                     "deep the discount is.",
+                     "Only each product's most recent observation counts, so a product is never "
+                     "counted twice.",
+                     "\"On sale\" means the shop itself shows a struck-through price. Conditional "
+                     "offers, such as free delivery above some amount, are recorded as flags and "
+                     "never folded into the price."))
 
 
 def page_quality(db: Databases, sel: Selection) -> Response:
@@ -387,7 +516,23 @@ def page_quality(db: Databases, sel: Selection) -> Response:
             f'<h2>Collection health</h2><p class="note">{escape(question)}</p>'
             f'{_table(columns, rows)}')
     return _page("/quality", "Data quality",
-                 "Is the dataset fit for the planned analysis, and is collection healthy?", body)
+                 "Is the dataset fit for the planned analysis, and is collection healthy?", body,
+                 explain=_explain(
+                     "Each row is an automated check, with what was measured and the threshold "
+                     "agreed before collection started.",
+                     "These are the checks as they stood when they last ran, which is why the "
+                     "freshness rows read zero days here: they were recorded while collection was "
+                     "still going. Re-run <code>python -m priceintel quality</code> against this "
+                     "archived window today and those rows turn red, because they measure whether "
+                     "collection is still alive and the window has closed. "
+                     "<strong>A red <span class=\"pill fail\">fail</span> does not always mean "
+                     "the data is wrong.</strong>",
+                     "<code>scheduled_slot_completion</code> fails for a real reason. Collection "
+                     "missed slots in its first week, so 39 of 54 scheduled runs (72.2%) reached "
+                     "every shop against a 95% target. That objective is reported as missed rather "
+                     "than quietly dropped.",
+                     "Records that failed validation are quarantined with the rule each one broke, "
+                     "never deleted, so the rejects can be inspected."))
 
 
 # ---------------------------------------------------------------------------
@@ -424,14 +569,19 @@ def page_decision(db: Databases, sel: Selection) -> Response:
     body = [_controls("/decision", db, sel, with_min_items=True)]
     if shown:
         top = shown[0]
+        # The single answer, given the weight it deserves: a reader who looks at nothing else on
+        # this dashboard should still leave knowing which category to examine and why.
         body.append(
-            f'<div class="panel"><p><strong>Where to look first: '
-            f'{escape(top["category"])}.</strong> Across {top["groups_compared"]} operator groups '
-            f'and {top["products"]:,} products, the dearest group\'s median is '
-            f'<strong>{top["spread_pct"]:.0f}%</strong> above the cheapest '
-            f'({top["cheapest_uzs"]:,} to {top["dearest_uzs"]:,} UZS). A category where competitors '
-            f'disagree this much is where a price position is worth checking; one where they agree '
-            f'closely offers little room to argue about.</p></div>')
+            f'<div class="headline"><p class="kicker">Look at this first</p>'
+            f'<p class="answer">{escape(top["category"].replace("_", " "))} '
+            f'&mdash; <em>{top["spread_pct"]:.0f}% apart</em></p>'
+            f'<p>The shops selling this disagree more than in any other category. Across '
+            f'{top["groups_compared"]} operator groups and {top["products"]:,} products, the '
+            f'dearest shop\'s typical price is <strong>{top["spread_pct"]:.0f}%</strong> above the '
+            f'cheapest &mdash; {top["cheapest_uzs"]:,} against {top["dearest_uzs"]:,} UZS.</p>'
+            f'<p class="why">Where rival shops disagree this sharply about what a thing costs, a '
+            f'price is worth checking. Where they all agree closely, there is little room to '
+            f'argue. This says where to look, not what to charge.</p></div>')
     body.append(f'<div class="panel">{chart}</div>')
     if not shown:
         body.append('<p class="error">No category has two operator groups with enough usable '
@@ -455,7 +605,20 @@ def page_decision(db: Databases, sel: Selection) -> Response:
         + ' Differences describe the observed assortments of these shops in this window; they do not '
           'show that equivalent bouquets are priced differently.</p>')
     return _page("/decision", "What to look at",
-                 "Which categories warrant a closer look, and why", "".join(body))
+                 "Which categories warrant a closer look, and why", "".join(body),
+                 explain=_explain(
+                     "This is the one page the system exists to produce. It answers a single "
+                     "question: <strong>of all the things this shop sells, which should its owner "
+                     "examine first?</strong>",
+                     "Categories are ranked by how far apart the competing shops' typical prices "
+                     "are. Where rival shops disagree sharply about what a thing costs, a price is "
+                     "worth checking; where they all agree, there is little room to argue.",
+                     "A category appears only if at least two shops have enough comparable "
+                     "products in it. Without that rule the ranking would be set by whichever "
+                     "category happened to contain one unusually expensive item - which is "
+                     "exactly what an earlier version of this page did.",
+                     "It says where to look, not what to charge. The system sees advertised "
+                     "prices only - never demand, cost or margin."))
 
 
 def page_analysis(db: Databases, sel: Selection) -> Response:
@@ -528,7 +691,23 @@ def page_analysis(db: Databases, sel: Selection) -> Response:
               'products. They describe the four sampled operator groups and this collection window, '
               'not the Tashkent market.</p>')
     return _page("/analysis", "Analysis",
-                 "The hypothesis tests, the comparison and the robustness checks", body)
+                 "The hypothesis tests, the comparison and the robustness checks", body,
+                 explain=_explain(
+                     "The statistics behind the headline, in order: whether the shops price a "
+                     "category alike, how far apart any two of them are, where Secret sits, and "
+                     "whether the answers survive being poked at.",
+                     "<strong>p-value:</strong> the chance of seeing a gap this large if the shops "
+                     "really did price alike. Below 0.05 is treated as evidence of a real "
+                     "difference. <strong>Holm corrected</strong> means the figure is adjusted for "
+                     "testing several categories at once, which would otherwise manufacture a "
+                     "result by chance.",
+                     "<strong>The interval is the honest part.</strong> \"+49% [-4, 99]\" means "
+                     "the best estimate is 49% dearer, but the data is consistent with anything "
+                     "from slightly cheaper to twice the price. An interval that crosses zero "
+                     "means the two shops cannot be told apart on this evidence.",
+                     "The robustness table matters more than the p-values: <strong>drop one "
+                     "operator group and every significant result disappears</strong>, because "
+                     "only that group has enough comparable products in both categories."))
 
 
 def page_models(db: Databases, sel: Selection) -> Response:
@@ -557,7 +736,20 @@ def page_models(db: Databases, sel: Selection) -> Response:
             f'on. Secret\'s reference offers never enter training, tuning or evaluation.</p></div>'
             + _table(["scope", "model_name", "metric", "value"], by_scope))
     return _page("/models", "Models",
-                 "A category-median baseline against ridge and a decision tree", body)
+                 "A category-median baseline against ridge and a decision tree", body,
+                 explain=_explain(
+                     "One question: can a model predict what a bouquet is advertised at better "
+                     "than simply quoting the middle price of its category? The category median is "
+                     "the baseline every model has to beat.",
+                     "<strong>MAE</strong> is the average error in UZS and <strong>MdAPE</strong> "
+                     "the typical error as a percentage of the real price. Lower is better for "
+                     "both, and they can disagree: a model can be good on cheap bouquets and lose "
+                     "badly on a few very expensive ones.",
+                     "Nothing price-derived is used as an input - only category, shop, whether the "
+                     "price is per stem or per bouquet, stem count, size and flower type.",
+                     "Every split is grouped by listing, so the same product can never be in both "
+                     "the training and the test data. Without that a model scores well by "
+                     "remembering prices it has already seen."))
 
 
 HANDLERS = {"/": page_overview, "/decision": page_decision, "/price-position": page_price_position,

@@ -116,6 +116,26 @@ def test_price_changes_finds_the_one_product_that_moved(market):
     assert row["change_pct"] == pytest.approx(20.0)
 
 
+def test_a_price_change_is_still_reported_after_later_unchanged_observations(market):
+    """A move does not stop being a move because the price then held steady.
+
+    The query used to compare only a listing's last two observations. Collection ran twice a day,
+    so on the finished dataset - where the last price move came two weeks before the window closed
+    - it returned nothing at all, and the dashboard page meant to answer "what moved?" sat empty
+    while 411 listings had in fact moved.
+    """
+    # Two more runs that see "Букет 1" at the price it changed to: the move is now old news.
+    for day in ("2026-10-22T06:00:00Z", "2026-10-23T06:00:00Z"):
+        later = add_run(market, purpose="test")
+        add_product(market, later, add_fetch(market, later), "Букет 1", 240_000, slug="b1",
+                    observed_at=day)
+
+    columns, rows = run(market, QUERIES["03_price_changes"], params())
+    assert rows, "the earlier price change disappeared once the price held steady"
+    row = dict(zip(columns, rows[0]))
+    assert (row["was_uzs"], row["now_uzs"], row["change_uzs"]) == (200_000, 240_000, 40_000)
+
+
 def test_collection_health_reports_runs_and_quarantine(market):
     columns, rows = run(market, QUERIES["04_collection_health"], params())
     row = dict(zip(columns, rows[0]))

@@ -37,12 +37,12 @@ def _fmt(value: float) -> str:
 
 
 def bar_chart(labels: list[str], values: list[float], *, title: str, value_label: str,
-              width: int = 680, bar_height: int = 26, diverging: bool = False) -> str:
+              width: int = 1120, bar_height: int = 30, diverging: bool = False) -> str:
     """Horizontal bars, left to right. With ``diverging`` the axis is zero-centred, so negative
     values grow to the left of a zero line - used for "Secret is X% above/below" charts."""
     if not values:
         return _no_data(width, 120)
-    label_w, pad, gap = 190, 70, 6
+    label_w, pad, gap = 230, 90, 8
     plot_w = width - label_w - pad
     height = len(values) * (bar_height + gap) + 46
     top = 30
@@ -80,7 +80,7 @@ def bar_chart(labels: list[str], values: list[float], *, title: str, value_label
 
 
 def grouped_bars(categories: list[str], series: dict[str, list[float]], *, title: str,
-                 value_label: str, width: int = 680, height: int = 300) -> str:
+                 value_label: str, width: int = 1120, height: int = 420) -> str:
     """Vertical bars grouped by category, one colour per series (one operator group)."""
     if not categories or not series:
         return _no_data(width, 160)
@@ -113,17 +113,18 @@ def grouped_bars(categories: list[str], series: dict[str, list[float]], *, title
         parts.append(f'<text x="{base + group_w / 2:.1f}" y="{top + plot_h + 14}" '
                      f'text-anchor="middle" class="tick">{escape(category[:16])}</text>')
     for si, name in enumerate(series):
-        x = left + si * 150
+        x = left + si * 205
         parts.append(f'<rect x="{x}" y="{height - 26}" width="10" height="10" '
                      f'fill="{PALETTE[si % len(PALETTE)]}" rx="2"/>')
         parts.append(f'<text x="{x + 15}" y="{height - 17}" class="tick">{escape(name)}</text>')
-    parts.append(f'<text x="4" y="{top - 8}" class="axis-label">{escape(value_label)}</text>')
+    parts.append(f'<text x="{width - 4}" y="16" text-anchor="end" class="axis-label">'
+                 f'{escape(value_label)}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
 
 def line_chart(labels: list[str], series: dict[str, list[float]], *, title: str, value_label: str,
-               width: int = 680, height: int = 260) -> str:
+               width: int = 1120, height: int = 360) -> str:
     """One line per series over ordered labels (used for days of collection)."""
     if not labels or not series:
         return _no_data(width, 160)
@@ -151,9 +152,9 @@ def line_chart(labels: list[str], series: dict[str, list[float]], *, title: str,
                          f'cy="{top + plot_h - (v / peak * plot_h):.1f}" r="3" fill="{colour}">'
                          f'<title>{escape(name)} {escape(labels[i])}: {_fmt(v)} '
                          f'{escape(value_label)}</title></circle>')
-        parts.append(f'<rect x="{left + si * 150}" y="{height - 22}" width="10" height="10" '
+        parts.append(f'<rect x="{left + si * 190}" y="{height - 22}" width="10" height="10" '
                      f'fill="{colour}" rx="2"/>')
-        parts.append(f'<text x="{left + si * 150 + 15}" y="{height - 13}" class="tick">'
+        parts.append(f'<text x="{left + si * 190 + 15}" y="{height - 13}" class="tick">'
                      f'{escape(name)}</text>')
     for i, label in enumerate(labels):
         if len(labels) <= 10 or i % max(len(labels) // 8, 1) == 0:
@@ -165,7 +166,7 @@ def line_chart(labels: list[str], series: dict[str, list[float]], *, title: str,
 
 
 def histogram(values: list[float], *, title: str, value_label: str, bins: int = 18,
-              width: int = 680, height: int = 260) -> str:
+              width: int = 1120, height: int = 360) -> str:
     """Distribution of one list of numbers. Bin edges are linear between the minimum and maximum,
     which keeps the shape honest: no log axis unless the page says so."""
     if not values:

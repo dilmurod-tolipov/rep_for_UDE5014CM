@@ -1,5 +1,6 @@
 """Command line: ``python -m priceintel <command>``."""
 import argparse
+import sys
 from pathlib import Path
 
 from priceintel import config
@@ -786,6 +787,24 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _use_utf8(stream) -> None:
+    """Make a console stream able to print the data this project collects.
+
+    Most product titles are Russian or Uzbek. A Windows console still defaults to a legacy code
+    page, where printing one of those titles raises UnicodeEncodeError and the command dies with a
+    traceback instead of an answer - which is exactly what `query 03_price_changes` did on
+    12 December, on a machine with no PYTHONIOENCODING set. Reconfiguring here fixes every
+    subcommand at once; errors="replace" means an unprintable character degrades to "?" rather
+    than taking the whole command down.
+    """
+    try:
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):  # already wrapped, or not a real stream (tests, pipes)
+        pass
+
+
 def main(argv=None) -> int:
+    _use_utf8(sys.stdout)
+    _use_utf8(sys.stderr)
     args = build_parser().parse_args(argv)
     return args.func(args)
