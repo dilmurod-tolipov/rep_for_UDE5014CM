@@ -261,13 +261,15 @@ followed by `python -m priceintel refresh --db data/report.db --no-collect` and
 `python -m priceintel dashboard --db data/report.db`. The snapshot is committed CSV with a manifest
 and a SHA-256 per file, and a round-trip test asserts it is self-contained, after an earlier version
 was found not to be. `docs/RUNBOOK.md` gives the procedure step by step with the output each command
-should produce; it was carried out on 12 December 2026 on a clean clone into an empty folder, and
-every step passed. A new virtual environment installed the pinned dependencies, `init-db` applied
-all 18 migrations, **338 tests passed**, the snapshot replayed with `integrity: OK` including
-Secret's 10,117 reference offers, `refresh --no-collect` rebuilt the analysis in 4.3 s and
-reproduced the decision, and the dashboard served all nine pages and the JSON API, the slowest in
-1.5 s. The comparison reproduced to the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against
-PROBUKET on roses. Stakeholder query 01 did not, which is recorded in Appendix A and fixed.
+should produce. It was carried out three times on 12 December 2026 on clean clones into empty
+folders, the last on the commit named on the cover page, and every step passed each time: the pinned
+dependencies installed, `init-db` applied all 18 migrations, `check-integrity` reported OK, **338
+tests passed**, the snapshot replayed with `integrity: OK` including Secret's 10,117 reference
+offers, `refresh --no-collect` rebuilt the analysis in 4.3 s and reproduced the decision, and the
+dashboard served all nine pages and the JSON API, the slowest in 1.5 s. The comparison reproduced to
+the figure: +411.6% against LOVEFLOWERS_NET and +49.3% against PROBUKET on roses. On the first run
+stakeholder query 01 disagreed with it, which Appendix A records and which is fixed. The only changes
+after the last run were this paragraph and building the PDF.
 
 ## Report Section 5: Critical Evaluation, Ethics, Security and Scalability
 
